@@ -17,24 +17,27 @@ export default function (v) {
     // the device: deliberately generic slab with two grips; no logos, no readable controls
     const dev = new THREE.Group();
     const body = new THREE.MeshPhysicalMaterial({ color: 0x1a1d22, roughness: 0.42, metalness: 0.25, clearcoat: 0.4, clearcoatRoughness: 0.35 });
-    const mid = new THREE.Mesh(new RoundedBoxGeometry(1.18, 0.5, 0.11, 6, 0.045), body);
-    const gl = new THREE.Mesh(new RoundedBoxGeometry(0.62, 0.62, 0.11, 6, 0.3), body); gl.position.set(-0.62, -0.03, 0);
-    const gr = gl.clone(); gr.position.x = 0.62;
-    const grip1 = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.3, 8, 24), body); grip1.rotation.set(0.15, 0, 0.12); grip1.scale.z = 0.45; grip1.position.set(-0.82, -0.28, -0.02);
-    const grip2 = grip1.clone(); grip2.rotation.z = -0.12; grip2.position.x = 0.82;
+    const sh = new THREE.Shape();
+    sh.moveTo(-0.55, 0.27); sh.lineTo(0.55, 0.27);
+    sh.bezierCurveTo(0.80, 0.27, 0.93, 0.15, 0.95, -0.05); sh.bezierCurveTo(0.97, -0.30, 0.90, -0.47, 0.72, -0.47);
+    sh.bezierCurveTo(0.55, -0.47, 0.52, -0.30, 0.42, -0.24); sh.lineTo(-0.42, -0.24);
+    sh.bezierCurveTo(-0.52, -0.30, -0.55, -0.47, -0.72, -0.47); sh.bezierCurveTo(-0.90, -0.47, -0.97, -0.30, -0.95, -0.05);
+    sh.bezierCurveTo(-0.93, 0.15, -0.80, 0.27, -0.55, 0.27);
+    const bg = new THREE.ExtrudeGeometry(sh, { depth: 0.09, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 8, curveSegments: 40 });
+    bg.translate(0, 0, -0.045);
+    const bodyMesh = new THREE.Mesh(bg, body);
     const screenM = new THREE.MeshPhysicalMaterial({ color: 0x020305, roughness: 0.04, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6 });
-    const scr = new THREE.Mesh(new RoundedBoxGeometry(0.96, 0.46, 0.012, 3, 0.02), screenM); scr.position.set(0, 0.0, 0.056);
-    // faint dim reflection of something on the screen
+    const scr = new THREE.Mesh(new RoundedBoxGeometry(0.84, 0.4, 0.012, 3, 0.02), screenM); scr.position.set(0, 0.02, 0.078);
     const gl2 = pixelTex(256, 128, (x, y) => { const t = x / 256; const a = Math.max(0, 1 - Math.abs(t - 0.28) * 4) * 40; return [255, 190, 130, a]; });
-    const refl = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.46), new THREE.MeshBasicMaterial({ map: gl2, transparent: true, depthWrite: false, opacity: 0.55 })); refl.position.set(0, 0, 0.063);
+    const refl = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.4), new THREE.MeshBasicMaterial({ map: gl2, transparent: true, depthWrite: false, opacity: 0.55 })); refl.position.set(0, 0.02, 0.085);
     const btnM = new THREE.MeshStandardMaterial({ color: 0x23272d, roughness: 0.35, metalness: 0.3 });
-    const dpad = new THREE.Group(); const c1 = new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.03, 0.02, 2, 0.008), btnM); c1.rotation.x = Math.PI / 2; const c2 = c1.clone(); c2.rotation.z = Math.PI / 2; dpad.add(c1, c2); dpad.position.set(-0.77, 0.04, 0.06);
-    const btns = new THREE.Group(); [[0, 0.06], [0, -0.06], [0.06, 0], [-0.06, 0]].forEach(([x, y]) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.018, 24), btnM); b.rotation.x = Math.PI / 2; b.position.set(x, y, 0); btns.add(b); }); btns.position.set(0.77, 0.04, 0.06);
-    const stk1 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.03, 32), btnM); stk1.rotation.x = Math.PI / 2; stk1.position.set(-0.7, -0.17, 0.06);
-    const stk2 = stk1.clone(); stk2.position.x = 0.7;
-    dev.add(mid, gl, gr, grip1, grip2, scr, refl, dpad, btns, stk1, stk2);
+    const dpad = new THREE.Group(); const c1 = new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.03, 0.02, 2, 0.008), btnM); const c2 = c1.clone(); c2.rotation.z = Math.PI / 2; dpad.add(c1, c2); dpad.position.set(-0.72, 0.1, 0.082);
+    const btns = new THREE.Group(); [[0, 0.06], [0, -0.06], [0.06, 0], [-0.06, 0]].forEach(([x, y]) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.018, 24), btnM); b.rotation.x = Math.PI / 2; b.position.set(x, y, 0); btns.add(b); }); btns.position.set(0.72, 0.1, 0.082);
+    const stk1 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.03, 32), btnM); stk1.rotation.x = Math.PI / 2; stk1.position.set(-0.68, -0.14, 0.082);
+    const stk2 = stk1.clone(); stk2.position.x = 0.68;
+    dev.add(bodyMesh, scr, refl, dpad, btns, stk1, stk2);
     dev.traverse(o => { if (o.isMesh) o.castShadow = true; });
-    dev.position.set(cams.ox, 0.0, 0); dev.rotation.set(-0.5, -0.42, 0.1); dev.scale.setScalar(1.0); scene.add(dev);
+    dev.position.set(cams.ox, 0.0, 0); dev.rotation.set(-0.2, -0.5, 0.1); dev.scale.setScalar(1.0); scene.add(dev);
     // pedestal glow under device (no visible support)
     // lights: cool rim from behind-left, thin warm kicker from right, soft top
     const rim1 = new THREE.SpotLight(0x9fc0f0, 160, 18, 0.35, 0.9, 2); rim1.position.set(-3, 2.2, -3.4); rim1.target.position.set(cams.ox, 0, 0); rim1.castShadow = true; rim1.shadow.mapSize.set(2048, 2048); scene.add(rim1, rim1.target);
