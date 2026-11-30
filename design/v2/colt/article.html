@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studioul din Cluj · PHOENIXFE.RO · COLȚ (prototip fictiv)</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('phx-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);else document.documentElement.setAttribute('data-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" type="image/webp" href="../shared/img/s1-forge-portrait-800.webp" media="(max-width: 640px)">
+<link rel="preload" as="image" type="image/webp" href="../shared/img/s1-forge-1600.webp" media="(min-width: 641px)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hdr" id="hdr"></header>
+<main id="main"></main>
+<footer id="ftr"></footer>
+<script src="../shared/content.js"></script>
+<script src="common.js"></script>
+<script>
+(function(){
+  const C=COLT,D=C.D,T=C.T,S=D.stories,esc=C.esc,A=D.article;
+  C.shell(); C.header({page:'article.html',sticky:true});
+  const s=S.s1;
+  const STW={confirmed:D.status.confirmed.label,reported:D.status.reported.label,rumour:D.status.rumour.label,unverified:D.status.unverified.label};
+
+  /* claim pre-pass: count by status, collect citations per source */
+  const counts={confirmed:0,reported:0,rumour:0,unverified:0},cites={};let cn=0;
+  A.sections.forEach(sec=>(sec.p||[]).forEach(p=>{if(typeof p==='object'){cn++;counts[p.claim]=(counts[p.claim]||0)+1;(cites[p.ref]=cites[p.ref]||[]).push({n:cn,st:p.claim});}}));
+
+  /* hero */
+  const hero=
+   '<div class="a-hero '+C.stClass(s)+'">'+
+    C.frame(s,'resp','r45','28',{lead:true,chip:'top',sizes:'(min-width:1100px) 1186px, 100vw'}).replace('r45','r45 a-fr')+
+    '<div class="plate">'+C.tab(s)+'<p class="kick">'+C.kick(s)+' · '+C.mins(s)+'</p><h1>'+esc(s.title)+'</h1></div></div>';
+  const head=
+   '<div class="a-head art-grid-head"><div class="a-head-in"><p class="dek">'+esc(s.dek)+'</p>'+
+   '<p class="byline">'+esc(A.byline)+'</p><p class="meta a-meta">'+esc(C.meta(s,true))+'</p></div></div>';
+
+  /* legend */
+  const order=['confirmed','reported','rumour','unverified'];
+  const legend='<section class="legend" aria-labelledby="lg-h"><h2 id="lg-h">'+esc(D.ui.claimLegend)+'</h2><ul>'+
+    order.map(k=>'<li class="st-'+k+'"><span class="sw">'+C.glyph(k)+'<span>'+esc(STW[k])+'</span></span><span>'+esc(D.status[k].hint)+'</span><span class="n" aria-label="'+counts[k]+'">'+counts[k]+'</span></li>').join('')+'</ul></section>';
+
+  /* body */
+  let hi=0;
+  const marker=(p,id)=>{const k=p.claim,w=STW[k];const non=k!=='confirmed';
+    return '<a class="cm st-'+k+'" href="#src-'+p.ref+'" aria-label="'+esc(w+', '+T.source+' '+p.ref)+'">'+C.glyph(k)+'<span class="n">'+p.ref+'</span>'+(non?'<span class="w">'+esc(w)+'</span>':'')+'</a>';};
+  let cc=0;
+  const claimP=(p)=>{cc++;return '<p class="claim st-'+p.claim+'" id="c-'+cc+'"><span class="cl">'+esc(p.text)+'</span>'+marker(p)+'</p>';};
+  const midImg=
+   '<figure class="mid wide st-confirmed" style="--st:var(--accent)">'+C.frame(S.s1,'resp','r11','28',{chip:'bot',sizes:'(min-width:1100px) 980px, 100vw',pos:'70% 40%'})+'<figcaption>'+esc(T.midcap)+'</figcaption></figure>';
+  const secs=A.sections.map(sec=>{
+    if(sec.quote)return '<figure class="pq wide"><span class="qm" aria-hidden="true">&#8220;</span><blockquote><p>'+esc(sec.quote.text)+'</p></blockquote><cite>'+esc(sec.quote.who)+'</cite></figure>';
+    let out='<section class="sec-a"'+(sec.h?' aria-labelledby="h'+(hi+1)+'"':'')+'>';
+    if(sec.h){hi++;out+='<span class="secno" aria-hidden="true">'+String(hi).padStart(2,'0')+'</span><h2 id="h'+hi+'">'+esc(sec.h)+'</h2>';}
+    out+=sec.p.map((p,i)=>typeof p==='object'?claimP(p):'<p>'+esc(p)+'</p>').join('');
+    out+='</section>';
+    if(sec.image){
+      const parts=out.split('</p>');// insert the image after the second paragraph of the section
+      let idx=0,pos=0;for(let i=0;i<2;i++){pos=out.indexOf('</p>',pos)+4;}
+      out=out.slice(0,pos)+'</section>'+midImg+'<section class="sec-a" style="margin-top:32px">'+out.slice(pos);
+    }
+    return out;
+  }).join('');
+  const heads=A.sections.filter(x=>x.h);
+  const toc='<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">'+esc(T.toc)+'</h2><ol>'+heads.map((x,i)=>'<li><a href="#h'+(i+1)+'" data-h="h'+(i+1)+'">'+esc(x.h)+'</a></li>').join('')+'</ol></nav>';
+  const sum='<div class="sumbox"><h2>'+esc(T.summary)+'</h2><ul>'+order.map(k=>'<li class="st-'+k+'"><span class="sw">'+C.glyph(k)+'<span>'+esc(STW[k])+'</span></span><span class="n">'+counts[k]+'</span></li>').join('')+'</ul></div>';
+
+  /* end modules */
+  const rel=D.home&&['s5','s2','s6'].map(id=>S[id]);
+  const relA=(x)=>'<article class="rel-a card '+C.stClass(x)+'">'+C.frame(x,'resp','r32','28',{credit:true,sizes:'(min-width:1100px) 700px, 100vw'})+'<h3 class="st-title"><a class="cover" href="'+C.storyHref(x.id)+'">'+esc(x.title)+'</a></h3><div class="line">'+C.sw(x)+'<span class="meta">'+C.mins(x)+'</span></div></article>';
+  const relB=(x)=>'<article class="rel-b card '+C.stClass(x)+'"><div>'+C.frame(x,'square','r11','20',{credit:false,sizes:'140px'})+'</div><div><h3 class="st-title"><a class="cover" href="'+C.storyHref(x.id)+'">'+esc(x.title)+'</a></h3><div class="line">'+C.sw(x)+'<span class="meta">'+C.mins(x)+'</span></div>'+C.credit()+'</div></article>';
+  const relC=(x)=>'<article class="rel-c card '+C.stClass(x)+'"><div>'+C.frame(x,'square','r11','12',{credit:false,sizes:'72px'})+'</div><div><h3 class="st-title"><a class="cover" href="'+C.storyHref(x.id)+'">'+esc(x.title)+'</a></h3><div class="line">'+C.sw(x)+'<span class="meta">'+C.mins(x)+'</span></div>'+C.credit()+'</div></article>';
+  const related='<section class="endblk" aria-labelledby="rel-h"><h2 id="rel-h">'+esc(D.ui.related)+'</h2><div class="related">'+relA(S.s5)+relB(S.s2)+relC(S.s6)+'</div></section>';
+
+  const srcs='<section class="endblk" aria-labelledby="src-h"><h2 id="src-h">'+esc(D.ui.sourcesH)+'</h2><ol class="srcs">'+
+    A.sources.map(x=>{const c=cites[x.n]||[];return '<li id="src-'+x.n+'"><span class="sqn">'+x.n+'</span><div><span class="kind">'+esc(x.kind)+'</span><p>'+esc(x.text)+'</p>'+
+      (c.length?'<div class="back"><span>'+esc(T.cited(c.length))+'</span>'+c.map(k=>'<a href="#c-'+k.n+'" aria-label="'+esc(T.backTo+' '+k.n+', '+STW[k.st])+'">↩ '+k.n+'</a>').join('')+'</div>':'')+'</div></li>';}).join('')+'</ol></section>';
+  const upd='<section class="endblk" aria-labelledby="upd-h"><h2 id="upd-h">'+esc(D.ui.updatesH)+'</h2><ul class="upd">'+A.updates.slice().reverse().map(u=>'<li><time>'+esc(u.time)+'</time><p>'+esc(u.text)+'</p></li>').join('')+'</ul></section>';
+  const cor='<section class="endblk" aria-labelledby="cor-h"><h2 id="cor-h">'+esc(D.ui.correctionsH)+'</h2><div class="fblock ok"><p>'+esc(A.corrections)+'</p></div></section>';
+  const ix=A.disclosure.indexOf(':');
+  const dis='<section class="endblk" aria-labelledby="ai-h"><div class="fblock ai"><h3 id="ai-h">'+esc(T.how)+'</h3><p>'+esc(A.disclosure.slice(ix+1).trim())+'</p></div><a class="howlink" href="#">'+esc(D.ui.howWeVerify)+' →</a></section>';
+
+  document.getElementById('main').innerHTML=
+   '<article class="wrap">'+hero+
+   '<div class="art-grid"><aside class="rail-l" aria-label="'+esc(T.toc)+'">'+toc+sum+'</aside>'+
+   '<div class="a-head">'+'<p class="dek">'+esc(s.dek)+'</p><p class="byline">'+esc(A.byline)+'</p><p class="meta a-meta">'+esc(C.meta(s,true))+'</p>'+legend+'</div>'+
+   secs+'</div>'+
+   '<div class="endwrap">'+'<div class="art-grid"><div class="endcol">'+related+srcs+upd+cor+dis+'</div></div></div>'+
+   '</article>';
+  C.footer(); C.imgFallback();
+
+  /* progress, slim bar, active section */
+  const prog=document.getElementById('prog'),bar=prog.firstElementChild,slim=document.getElementById('slim');
+  let tick=false;
+  function upd2(){tick=false;const el=document.querySelector('.art-grid'),r=el.getBoundingClientRect();
+    const start=window.scrollY+r.top-200,len=Math.max(1,el.offsetHeight-innerHeight*0.4);
+    const p=Math.min(1,Math.max(0,(window.scrollY-start)/len));
+    bar.style.width=(p*100).toFixed(1)+'%';prog.setAttribute('aria-valuenow',Math.round(p*100));
+    slim.classList.toggle('on',window.scrollY>600);}
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd2);}},{passive:true});upd2();
+  const links=[...document.querySelectorAll('.toc a')];
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.removeAttribute('aria-current'));const l=links.find(x=>x.dataset.h===e.target.id);if(l)l.setAttribute('aria-current','location');}});},{rootMargin:'-20% 0px -65% 0px'});
+    document.querySelectorAll('.sec-a h2').forEach(h=>io.observe(h));}
+})();
+</script>
+</body>
+</html>

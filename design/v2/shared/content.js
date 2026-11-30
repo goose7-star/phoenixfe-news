@@ -17,7 +17,7 @@
   const stories = {
     s1: {
       vertical: 'gaming', format: { ro: 'Analiză', en: 'Analysis' }, status: 'confirmed', minutes: 9,
-      sources: 6, primary: 4, time: '09:00', updated: '11:40',
+      sources: 4, primary: 3, time: '09:00', updated: '11:40',
       title: { ro: 'Studioul din Cluj care și-a aruncat motorul grafic și a luat-o de la zero', en: 'The Cluj studio that threw away its engine and started again' },
       dek: { ro: 'Studio Brâna a pierdut un an de muncă, iar decizia i-a salvat jocul. Ce spune povestea despre felul în care studiourile mici își planifică tehnologia.', en: 'Studio Brâna lost a year of work, and the decision saved its game. What the story says about how small studios plan their technology.' },
       author: 'Ioana Demo', img: IMG('s1-forge', { ro: 'Randare 3D originală: un atelier întunecat luminat de un monitor portocaliu', en: 'Original 3D render: a dark workshop lit by an orange monitor' })
