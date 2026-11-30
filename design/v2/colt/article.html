@@ -34,9 +34,9 @@
   const hero=
    '<div class="a-hero '+C.stClass(s)+'">'+
     C.frame(s,'resp','r45','28',{lead:true,chip:'top',sizes:'(min-width:1100px) 1186px, 100vw'}).replace('r45','r45 a-fr')+
-    '<div class="plate">'+C.tab(s)+'<p class="kick">'+C.kick(s)+' · '+C.mins(s)+'</p><h1>'+esc(s.title)+'</h1></div></div>';
+    '<div class="plate">'+C.tab(s)+'<p class="kick">'+C.kick(s)+' · '+C.mins(s)+'</p><h1>'+C.ti(s.title)+'</h1></div></div>';
   const head=
-   '<div class="a-head art-grid-head"><div class="a-head-in"><p class="dek">'+esc(s.dek)+'</p>'+
+   '<div class="a-head art-grid-head"><div class="a-head-in"><p class="dek">'+C.ti(s.dek)+'</p>'+
    '<p class="byline">'+esc(A.byline)+'</p><p class="meta a-meta">'+esc(C.meta(s,true))+'</p></div></div>';
 
   /* legend */
@@ -49,14 +49,14 @@
   const marker=(p,id)=>{const k=p.claim,w=STW[k];const non=k!=='confirmed';
     return '<a class="cm st-'+k+'" href="#src-'+p.ref+'" aria-label="'+esc(w+', '+T.source+' '+p.ref)+'">'+C.glyph(k)+'<span class="n">'+p.ref+'</span>'+(non?'<span class="w">'+esc(w)+'</span>':'')+'</a>';};
   let cc=0;
-  const claimP=(p)=>{cc++;return '<p class="claim st-'+p.claim+'" id="c-'+cc+'"><span class="cl">'+esc(p.text)+'</span>'+marker(p)+'</p>';};
+  const claimP=(p)=>{cc++;return '<p class="claim st-'+p.claim+'" id="c-'+cc+'"><span class="cl">'+C.ti(p.text)+'</span>'+marker(p)+'</p>';};
   const midImg=
    '<figure class="mid wide st-confirmed" style="--st:var(--accent)">'+C.frame(S.s1,'resp','r11','28',{chip:'bot',sizes:'(min-width:1100px) 980px, 100vw',pos:'70% 40%'})+'<figcaption>'+esc(T.midcap)+'</figcaption></figure>';
   const secs=A.sections.map(sec=>{
-    if(sec.quote)return '<figure class="pq wide"><span class="qm" aria-hidden="true">&#8220;</span><blockquote><p>'+esc(sec.quote.text)+'</p></blockquote><cite>'+esc(sec.quote.who)+'</cite></figure>';
+    if(sec.quote)return '<figure class="pq wide"><span class="qm" aria-hidden="true">&#8220;</span><blockquote><p>'+C.ti(sec.quote.text)+'</p></blockquote><cite>'+esc(sec.quote.who)+'</cite></figure>';
     let out='<section class="sec-a"'+(sec.h?' aria-labelledby="h'+(hi+1)+'"':'')+'>';
-    if(sec.h){hi++;out+='<span class="secno" aria-hidden="true">'+String(hi).padStart(2,'0')+'</span><h2 id="h'+hi+'">'+esc(sec.h)+'</h2>';}
-    out+=sec.p.map((p,i)=>typeof p==='object'?claimP(p):'<p>'+esc(p)+'</p>').join('');
+    if(sec.h){hi++;out+='<span class="secno" aria-hidden="true">'+String(hi).padStart(2,'0')+'</span><h2 id="h'+hi+'">'+C.ti(sec.h)+'</h2>';}
+    out+=sec.p.map((p,i)=>typeof p==='object'?claimP(p):'<p>'+C.ti(p)+'</p>').join('');
     out+='</section>';
     if(sec.image){
       const parts=out.split('</p>');// insert the image after the second paragraph of the section
@@ -71,10 +71,10 @@
 
   /* end modules */
   const rel=D.home&&['s5','s2','s6'].map(id=>S[id]);
-  const relA=(x)=>'<article class="rel-a card '+C.stClass(x)+'">'+C.frame(x,'resp','r32','28',{credit:true,sizes:'(min-width:1100px) 700px, 100vw'})+'<h3 class="st-title"><a class="cover" href="'+C.storyHref(x.id)+'">'+esc(x.title)+'</a></h3><div class="line">'+C.sw(x)+'<span class="meta">'+C.mins(x)+'</span></div></article>';
-  const relB=(x)=>'<article class="rel-b card '+C.stClass(x)+'"><div>'+C.frame(x,'square','r11','20',{credit:false,sizes:'140px'})+'</div><div><h3 class="st-title"><a class="cover" href="'+C.storyHref(x.id)+'">'+esc(x.title)+'</a></h3><div class="line">'+C.sw(x)+'<span class="meta">'+C.mins(x)+'</span></div>'+C.credit()+'</div></article>';
-  const relC=(x)=>'<article class="rel-c card '+C.stClass(x)+'"><div>'+C.frame(x,'square','r11','12',{credit:false,sizes:'72px'})+'</div><div><h3 class="st-title"><a class="cover" href="'+C.storyHref(x.id)+'">'+esc(x.title)+'</a></h3><div class="line">'+C.sw(x)+'<span class="meta">'+C.mins(x)+'</span></div>'+C.credit()+'</div></article>';
-  const related='<section class="endblk" aria-labelledby="rel-h"><h2 id="rel-h">'+esc(D.ui.related)+'</h2><div class="related">'+relA(S.s5)+relB(S.s2)+relC(S.s6)+'</div></section>';
+  const relA=(x)=>'<article class="rel-a card '+C.stClass(x)+'">'+C.frame(x,'resp','r32','28',{credit:true,sizes:'(min-width:1100px) 700px, 100vw'})+'<h3 class="st-title"><a class="cover" href="'+C.storyHref(x.id)+'">'+C.ti(x.title)+'</a></h3><div class="line">'+C.sw(x)+'<span class="meta">'+C.mins(x)+'</span></div></article>';
+  const relB=(x)=>'<article class="rel-b card '+C.stClass(x)+'"><div>'+C.frame(x,'square','r11','20',{credit:'short',sizes:'140px'})+'</div><div><h3 class="st-title"><a class="cover" href="'+C.storyHref(x.id)+'">'+C.ti(x.title)+'</a></h3><div class="line">'+C.sw(x)+'<span class="meta">'+C.mins(x)+'</span></div></div></article>';
+  const relC=(x)=>'<article class="rel-c card '+C.stClass(x)+'"><div>'+C.frame(x,'square','r11','12',{credit:'short',sizes:'72px'})+'</div><div><h3 class="st-title"><a class="cover" href="'+C.storyHref(x.id)+'">'+C.ti(x.title)+'</a></h3><div class="line">'+C.sw(x)+'<span class="meta">'+C.mins(x)+'</span></div></div></article>';
+  const related='<section class="endblk" aria-labelledby="rel-h"><h2 id="rel-h">'+esc(D.ui.related)+'</h2><div class="related">'+relA(S.s5)+relB(S.s2)+relC(S.s6)+'</div>'+C.credit('rail-credit')+'</section>';
 
   const srcs='<section class="endblk" aria-labelledby="src-h"><h2 id="src-h">'+esc(D.ui.sourcesH)+'</h2><ol class="srcs">'+
     A.sources.map(x=>{const c=cites[x.n]||[];return '<li id="src-'+x.n+'"><span class="sqn">'+x.n+'</span><div><span class="kind">'+esc(x.kind)+'</span><p>'+esc(x.text)+'</p>'+
@@ -87,7 +87,7 @@
   document.getElementById('main').innerHTML=
    '<article class="wrap">'+hero+
    '<div class="art-grid"><aside class="rail-l" aria-label="'+esc(T.toc)+'">'+toc+sum+'</aside>'+
-   '<div class="a-head">'+'<p class="dek">'+esc(s.dek)+'</p><p class="byline">'+esc(A.byline)+'</p><p class="meta a-meta">'+esc(C.meta(s,true))+'</p>'+legend+'</div>'+
+   '<div class="a-head">'+'<p class="dek">'+C.ti(s.dek)+'</p><p class="byline">'+esc(A.byline)+'</p><p class="meta a-meta">'+esc(C.meta(s,true))+'</p>'+legend+'</div>'+
    secs+'</div>'+
    '<div class="endwrap">'+'<div class="art-grid"><div class="endcol">'+related+srcs+upd+cor+dis+'</div></div></div>'+
    '</article>';

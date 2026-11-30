@@ -19,7 +19,7 @@
 <div id="chrome-foot"></div>
 <script>
 (function () {
-  const { D, T, U, lang, stamp, storyStamp, isUnc, fig, chrome, wire, href, esc, KEYS, q } = TUS;
+  const { D, T, U, lang, stamp, storyStamp, isUnc, fig, chrome, wire, href, esc, h, KEYS, q } = TUS;
   const S = D.stories, H = D.home;
   const v = q.get('v'); const vi = KEYS.indexOf(v);
   document.title = 'PHOENIXFE.RO · TUȘ (' + (lang === 'ro' ? 'prototip de design, conținut fictiv' : 'design prototype, fictional content') + ')';
@@ -31,7 +31,7 @@
   const srcTxt = s => `${s.sources} ${U.sources}${s.primary ? ', ' + s.primary + ' ' + U.primary : ''}`;
   const kicker = s => `${esc(s.verticalLabel)} · ${esc(s.format)}`;
   const title = (s, cls) => s.id === 's1'
-    ? `<a class="story-link" href="${href('article.html')}">${esc(s.title)}</a>` : esc(s.title);
+    ? `<a class="story-link" href="${href('article.html')}">${h(s.title)}</a>` : h(s.title);
 
   /* matches nav filter */
   function match(s) {
@@ -44,7 +44,7 @@
   if (vi >= 0) {
     const list = Object.values(S).filter(match);
     res = `<section class="band band-a res" aria-labelledby="resH"><div class="wrap"><p class="lab meta">${esc(T.filter)}</p><h2 class="h2" id="resH">${esc(U.nav[vi])}</h2>
-    <ul>${list.length ? list.map(s => `<li><span class="h-top">${s.id === 's1' ? `<a href="${href('article.html')}">${esc(s.title)}</a>` : esc(s.title)}</span>${storyStamp(s)}</li>`).join('') : `<li>${esc(T.none)}</li>`}</ul>
+    <ul>${list.length ? list.map(s => `<li><span class="h-top">${s.id === 's1' ? `<a href="${href('article.html')}">${h(s.title)}</a>` : h(s.title)}</span>${storyStamp(s)}</li>`).join('') : `<li>${esc(T.none)}</li>`}</ul>
     <p style="margin-top:24px"><a class="verify-link" href="${href('index.html')}">${esc(U.allNews)}</a></p></div></section>`;
   }
 
@@ -53,31 +53,32 @@
   const lead = `<section class="band band-a lead" aria-labelledby="leadH">
   <div class="wrap g12"><article class="story" style="display:contents">
     <div class="lead-text" style="position:relative">
-      <div class="kick">${storyStamp(L, 'lg')}<span class="lab">${kicker(L)}</span><span class="lab">${minTxt(L)}</span></div>
+      <div class="kick">${storyStamp(L, 'lg')}<span class="lab">${esc(L.format)} · ${minTxt(L)}</span></div>
       <h1 class="h-lead" id="leadH">${title(L)}</h1>
-      <p class="dek">${esc(L.dek)}</p>
+      <p class="dek">${h(L.dek)}</p>
       <p class="lead-meta lab meta"><span>${esc(srcTxt(L))}</span><span>${esc(U.updated)} ${esc(L.updated)}</span></p>
     </div>
-    <div class="lead-fig">${fig(L, 'lead', { portraitMobile: true, lead: true, sizes: '(max-width: 900px) 100vw, 840px' })}<a href="${href('article.html')}" tabindex="-1" aria-hidden="true" style="position:absolute;inset:0;z-index:6"></a></div>
+    <div class="lead-fig">${fig(L, 'w', { lead: true, sizes: '(max-width: 900px) 100vw, 840px' })}<a href="${href('article.html')}" tabindex="-1" aria-hidden="true" style="position:absolute;inset:0;z-index:6"></a></div>
   </article></div></section>`;
 
   /* band B */
   function topItem(id, i) {
     const s = S[id]; const meta = `<span class="lab meta">${minTxt(s)}</span>`;
-    if (id === 's2') return `<article class="story t-item s2">${fig(s, 'sq')}<div class="kick"><span class="lab">${kicker(s)}</span></div><h3 class="h-top">${title(s)}</h3><p class="dek-s">${esc(s.dek)}</p><div class="row">${storyStamp(s)}${meta}</div></article>`;
-    if (id === 's5') return `<article class="story t-item s5">${fig(s, 'p')}<div class="kick"><span class="lab">${kicker(s)}</span></div><h3 class="h-top">${title(s)}</h3><p class="dek-s">${esc(s.dek)}</p><div class="row">${storyStamp(s)}${meta}<span class="lab meta">${esc(srcTxt(s))}</span></div></article>`;
-    if (id === 's7') return `<article class="story t-item s7">${fig(s, 'p')}<p class="score" aria-label="${esc(U.score)} ${s.score}/10"><b aria-hidden="true">${s.score}</b><span aria-hidden="true">/10</span><small>${esc(U.score)} · ${esc(s.platform)}</small></p><div class="kick" style="margin-top:14px"><span class="lab">${kicker(s)}</span></div><h3 class="h-top">${title(s)}</h3><p class="dek-s">${esc(s.dek)}</p><div class="row">${storyStamp(s)}<span class="lab meta">${esc(U.reviewCopy)}</span></div></article>`;
-    return `<article class="story t-item s6"><div class="strip">${fig(s, 'w', { sizes: '(max-width: 900px) 100vw, 640px' })}<div class="tx"><div class="kick" style="margin-top:0"><span class="lab">${kicker(s)}</span></div><h3 class="h-top" style="margin-top:12px">${title(s)}</h3><p class="dek-s">${esc(s.dek)}</p><div class="row">${storyStamp(s)}${meta}</div></div></div></article>`;
+    if (id === 's2') return `<article class="story t-item s2" id="top-s2">${fig(s, 'sq')}<div class="kick"><span class="lab">${kicker(s)}</span></div><h3 class="h-top">${title(s)}</h3><p class="dek-s">${h(s.dek)}</p><div class="row">${storyStamp(s)}${meta}</div></article>`;
+    if (id === 's5') return `<article class="story t-item s5" id="top-s5">${fig(s, 'p')}<div class="kick"><span class="lab">${kicker(s)}</span></div><h3 class="h-top">${title(s)}</h3><p class="dek-s">${h(s.dek)}</p><div class="row">${storyStamp(s)}${meta}<span class="lab meta">${esc(srcTxt(s))}</span></div></article>`;
+    if (id === 's7') return `<article class="story t-item s7" id="top-s7">${fig(s, 'p')}<p class="score" aria-label="${esc(U.score)} ${s.score}/10"><b aria-hidden="true">${s.score}</b><span aria-hidden="true">/10</span><small>${esc(U.score)} · ${esc(s.platform)}</small></p><div class="kick" style="margin-top:14px"><span class="lab">${kicker(s)}</span></div><h3 class="h-top">${title(s)}</h3><p class="dek-s">${h(s.dek)}</p><div class="row">${storyStamp(s)}<span class="lab meta">${esc(U.reviewCopy)}</span></div></article>`;
+    return `<article class="story t-item s6" id="top-s6"><div class="strip">${fig(s, 'w', { sizes: '(max-width: 900px) 100vw, 640px' })}<div class="tx"><div class="kick" style="margin-top:0"><span class="lab">${kicker(s)}</span></div><h3 class="h-top" style="margin-top:12px">${title(s)}</h3><p class="dek-s">${h(s.dek)}</p><div class="row">${storyStamp(s)}${meta}</div></div></div></article>`;
   }
-  const top = `<section class="band band-b band-top sect" aria-labelledby="topH" style="padding-bottom:96px">
+  const top = `<section class="band band-b band-top sect" aria-labelledby="topH" style="padding-bottom:72px">
   <div class="wrap"><div class="sh"><span class="num" aria-hidden="true">01</span><h2 class="h2" id="topH">${esc(T.worth)}</h2></div>
+  <ol class="tl" aria-label="${esc(T.worth)}">${H.top.map(id => `<li><a href="#top-${id}"><span class="h-tl">${h(S[id].title)}</span>${storyStamp(S[id], 'sm')}<span class="lab meta">${S[id].minutes} min</span></a></li>`).join('')}</ol>
   <div class="top-grid">${H.top.map(topItem).join('')}</div></div></section>`;
 
   /* band C */
   function certItem(id) {
     const s = S[id];
     const when = `<p class="lab when">${esc(s.time)} · ${minTxt(s)} · ${esc(srcTxt(s))}</p>`;
-    const body = `${storyStamp(s, 'lg')}<h3 class="h-cert" style="margin-top:20px">${esc(s.title)}</h3><p class="hint">${esc(s.statusHint)}</p>${when}`;
+    const body = `${storyStamp(s, 'lg')}<h3 class="h-cert" style="margin-top:20px">${h(s.title)}</h3><p class="hint">${esc(s.statusHint)}</p>${when}`;
     if (s.img && id === 's2') return `<article class="c-item"><div class="c-with-img">${fig(s, 'sq', { noblk: true })}<div>${body}</div></div></article>`;
     return `<article class="c-item"><div class="ht-panel halftone" role="presentation" aria-hidden="true"></div>${body}</article>`;
   }

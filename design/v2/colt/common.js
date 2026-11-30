@@ -9,15 +9,17 @@
       light: 'Luminos', dark: 'Întunecat', close: 'Închide', how: 'Cum am lucrat', summary: 'Afirmații după stare', backTo: 'Mergi la afirmația',
       cited: (n) => 'citat de ' + n + (n === 1 ? ' dată' : ' ori'), source: 'sursa', home: 'Prima pagină', midcap: 'Echipa a mutat proiectul pe un motor comercial. Imagine ilustrativă.',
       footSections: 'Secțiuni', footVerify: 'Cum verificăm', footLegal: 'Juridic', footLang: 'Limbă', verifyLinks: ['Taxonomia verificării', 'Politica de corecturi', 'Politica AI'],
-      legal: ['Termeni', 'Confidențialitate', 'Cookie-uri'], progress: 'Progres citire', langName: 'Limba', mainNav: 'Navigație principală', hint: 'ghid' },
+      legal: ['Termeni', 'Confidențialitate', 'Cookie-uri'], progress: 'Progres citire', langName: 'Limba', mainNav: 'Navigație principală', hint: 'ghid', cs: '3D demo' },
     en: { skip: 'Skip to content', worth: 'Worth reading', know: 'What we know, what we don’t', brief: 'In brief', toc: 'In this article', review: 'Review',
       light: 'Light', dark: 'Dark', close: 'Close', how: 'How we worked', summary: 'Claims by status', backTo: 'Go to claim',
       cited: (n) => 'cited ' + n + (n === 1 ? ' time' : ' times'), source: 'source', home: 'Front page', midcap: 'The team moved the project to a commercial engine. Illustrative image.',
       footSections: 'Sections', footVerify: 'How we verify', footLegal: 'Legal', footLang: 'Language', verifyLinks: ['Verification taxonomy', 'Corrections policy', 'AI policy'],
-      legal: ['Terms', 'Privacy', 'Cookies'], progress: 'Reading progress', langName: 'Language', mainNav: 'Main navigation', hint: 'guide' }
+      legal: ['Terms', 'Privacy', 'Cookies'], progress: 'Reading progress', langName: 'Language', mainNav: 'Main navigation', hint: 'guide', cs: '3D demo render' }
   }[lang];
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const nb = (h) => h.replace(/([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+)/gu, '<span style="white-space:nowrap">$1</span>');
+  const ti = (t) => nb(esc(t));
   const L = (page) => page + '?lang=' + lang;
   const storyHref = (id) => (id === 's1' ? L('article.html') : '#');
 
@@ -56,7 +58,10 @@
   /* fold frame with visible credit */
   function frame(s, type, ratio, fb, o) {
     o = o || {};
-    const chip = o.credit === false ? '' : '<span class="chip ' + (o.chip || 'bot') + '">' + esc(D.ui.imgCredit) + '</span>';
+    const pos = o.chip || 'bot';
+    const full = (extra) => '<span class="chip ' + pos + ' full ' + (extra || '') + '">' + esc(D.ui.imgCredit) + '</span>';
+    const short = (extra) => '<span class="chip bot short ' + (extra || '') + '">' + esc(T.cs) + '</span>';
+    const chip = o.credit === 'short' ? short() : o.credit === 'resp' ? full('r-d') + short('r-m') : o.credit === false ? '' : full();
     return '<div class="frame ' + ratio + '" style="--fb:' + fb + 'px">' + pic(s.img, type, o) + chip + '</div>';
   }
   const credit = (cls) => '<p class="credit ' + (cls || '') + '">' + esc(D.ui.imgCredit) + '</p>';
@@ -143,5 +148,5 @@
     });
   }
 
-  window.COLT = { q, lang, D, T, esc, L, storyHref, glyph, stClass, stWord, tab, sw, mins, pic, frame, credit, meta, kick, header, footer, shell, imgFallback };
+  window.COLT = { ti, nb, q, lang, D, T, esc, L, storyHref, glyph, stClass, stWord, tab, sw, mins, pic, frame, credit, meta, kick, header, footer, shell, imgFallback };
 })();

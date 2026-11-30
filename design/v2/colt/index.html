@@ -24,7 +24,7 @@
   const C=COLT,D=C.D,T=C.T,S=D.stories,esc=C.esc;
   C.shell(); C.header({page:'index.html'});
   const lead=S[D.home.lead];
-  const a=(s,cls)=>'<a class="cover '+(cls||'')+'" href="'+C.storyHref(s.id)+'">'+esc(s.title)+'</a>';
+  const a=(s,cls)=>'<a class="cover '+(cls||'')+'" href="'+C.storyHref(s.id)+'">'+C.ti(s.title)+'</a>';
 
   /* hero */
   const hero=
@@ -33,22 +33,23 @@
     '<div class="plate hero-plate card '+C.stClass(lead)+'">'+C.tab(lead)+
       '<p class="kick">'+C.kick(lead)+' · '+C.mins(lead)+'</p>'+
       '<h2 id="lead-h">'+a(lead)+'</h2>'+
-      '<p class="dek">'+esc(lead.dek)+'</p>'+
-      '<p class="meta">'+esc(C.meta(lead,true))+'</p></div>'+
+      '<p class="dek hm">'+C.ti(lead.dek)+'</p>'+
+      '<p class="meta hm">'+esc(C.meta(lead,true))+'</p></div>'+
     '<aside class="rail" aria-labelledby="worth-h"><h2 class="sec" id="worth-h">'+esc(T.worth)+'</h2>'+
-      [D.home.top[0],D.home.top[1]].map(id=>{const s=S[id];return '<article class="rail-item card '+C.stClass(s)+'"><div>'+C.frame(s,'square','r11','20',{credit:false,sizes:'160px'})+'</div><div>'+
-        '<h3 class="st-title">'+a(s)+'</h3><div class="line">'+C.sw(s)+'<span class="meta">'+C.mins(s)+'</span></div>'+C.credit()+'</div></article>';}).join('')+
+      D.home.top.map((id,k)=>{const s=S[id];const x=k>1;return '<article class="rail-item card '+C.stClass(s)+(x?' m-only':'')+'"><div>'+C.frame(s,'wide','r169','28',{credit:'resp',sizes:'(min-width:1100px) 416px, 72px'})+'</div><div>'+
+        '<h3 class="st-title">'+a(s)+'</h3><div class="line">'+C.sw(s)+(s.score?'<span class="meta">'+esc(D.ui.score)+' '+s.score+'/10</span>':'')+'<span class="meta">'+C.mins(s)+'</span></div></div></article>';}).join('')+
+      '<p class="credit rail-credit">'+esc(D.ui.imgCredit)+'</p>'+
     '</aside>'+
    '</section>';
 
   /* row 2 */
   const s7=S[D.home.top[2]], s6=S[D.home.top[3]];
   const row2=
-   '<div class="row2">'+
+   '<div class="row2 d-only">'+
     '<article class="s7 card '+C.stClass(s7)+'">'+C.frame(s7,'portrait','r45','28',{chip:'top',sizes:'(min-width:1100px) 520px, 100vw'})+
       '<div class="score" aria-label="'+esc(D.ui.score+' '+s7.score+'/10')+'"><small>'+esc(D.ui.score)+'</small>'+s7.score+'<span>/10</span></div>'+
       '<div class="plate">'+C.tab(s7)+'<p class="kick">'+esc(s7.format)+' · '+esc(s7.platform)+' · '+C.mins(s7)+'</p>'+
-      '<h3 class="st-title" style="font-size:var(--fs-top)">'+a(s7)+'</h3><p class="st-dek" style="color:var(--plate-muted)">'+esc(s7.dek)+'</p>'+
+      '<h3 class="st-title" style="font-size:var(--fs-top)">'+a(s7)+'</h3><p class="st-dek" style="color:var(--plate-muted)">'+C.ti(s7.dek)+'</p>'+
       '<p class="meta" style="margin-top:10px">'+esc(D.ui.reviewCopy)+'</p></div></article>'+
     '<article class="s6 card '+C.stClass(s6)+'">'+C.frame(s6,'wide','r32','20',{sizes:'(min-width:1100px) 520px, 100vw'})+
       '<h3 class="st-title">'+a(s6)+'</h3><div class="line">'+C.sw(s6)+'<span class="meta">'+C.mins(s6)+'</span></div></article>'+
@@ -64,7 +65,7 @@
   const wire=
    '<section class="blk wrap" aria-labelledby="wire-h"><h2 class="sec" id="wire-h">'+esc(T.brief)+'</h2><ul class="wire-list wire-cols">'+
     D.home.wire.map(id=>{const s=S[id];const unc=s.status&&s.status!=='confirmed';
-      return '<li class="'+C.stClass(s)+'"><time>'+s.time+'</time><div class="w"><a href="'+C.storyHref(id)+'">'+esc(s.title)+'</a>'+(unc?C.sw(s):'')+'</div></li>';}).join('')+
+      return '<li class="'+C.stClass(s)+'"><time>'+s.time+'</time><div class="w"><a href="'+C.storyHref(id)+'">'+C.ti(s.title)+'</a>'+(unc?C.sw(s):'')+'</div></li>';}).join('')+
    '</ul></section>';
 
   document.getElementById('main').innerHTML='<div class="wrap">'+hero+row2+'</div>'+cert+wire;

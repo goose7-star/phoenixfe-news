@@ -19,7 +19,7 @@
 <div id="chrome-foot"></div>
 <script>
 (function () {
-  const { D, T, U, lang, stamp, storyStamp, fig, chrome, wire, href, esc } = TUS;
+  const { D, T, U, lang, stamp, storyStamp, fig, chrome, wire, href, esc, h } = TUS;
   const S = D.stories, A = D.article, L = S.s1;
   document.title = L.title + ' · PHOENIXFE.RO · TUȘ (' + (lang === 'ro' ? 'prototip, conținut fictiv' : 'prototype, fictional content') + ')';
   const ch = chrome('article', null);
@@ -42,13 +42,13 @@
   let n = 0, cn = 0, body = '';
   A.sections.forEach(sec => {
     if (sec.quote) {
-      body += `<figure class="pq"><div class="ht-strip halftone" aria-hidden="true"></div><div class="in"><blockquote>${esc(sec.quote.text)}</blockquote><figcaption><cite>${esc(sec.quote.who)}</cite></figcaption></div></figure>`;
+      body += `<figure class="pq"><div class="ht-strip halftone" aria-hidden="true"></div><div class="in"><blockquote>${h(sec.quote.text)}</blockquote><figcaption><cite>${esc(sec.quote.who)}</cite></figcaption></div></figure>`;
       return;
     }
     const paras = sec.p.map(p => {
-      if (typeof p === 'string') return `<p>${esc(p)}</p>`;
+      if (typeof p === 'string') return `<p>${h(p)}</p>`;
       cn++; const k = p.claim; const w = D.status[k].label;
-      return `<p class="cl ${['rumour', 'leak', 'unverified'].includes(k) ? 'unc' : ''}" id="c-${cn}"><span class="ct">${esc(p.text)}</span><a class="stamp tag st-${k}" href="#src-${p.ref}" aria-label="${esc(w)}, ${esc(T.sourceN(p.ref))}"><i class="mk" aria-hidden="true"></i>${esc(w)} · ${p.ref}</a></p>`;
+      return `<p class="cl ${['rumour', 'leak', 'unverified'].includes(k) ? 'unc' : ''}" id="c-${cn}"><span class="ct">${h(p.text)}</span><a class="stamp tag st-${k}" href="#src-${p.ref}" aria-label="${esc(w)}, ${esc(T.sourceN(p.ref))}"><i class="mk" aria-hidden="true"></i>${esc(w)} · ${p.ref}</a></p>`;
     }).join('');
     let head = '';
     if (sec.h) { n++; head = `<span class="num" aria-hidden="true">${String(n).padStart(2, '0')}</span><h2 class="h2" id="sec-${n}">${esc(sec.h)}</h2>`; }
@@ -77,7 +77,7 @@
   </div></div></section>`;
 
   /* related */
-  const rel = (id, cls, kind, extra) => { const s = S[id]; return `<article class="story ${cls}">${fig(s, kind, Object.assign({ noblk: id !== 's5' }, extra))}<div class="kick"><span class="lab">${esc(s.verticalLabel)} · ${esc(s.format)}</span></div><h3 class="h-top">${esc(s.title)}</h3><div class="row" style="display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap">${storyStamp(s, 'sm')}<span class="lab meta">${s.minutes} ${esc(U.read)}</span></div></article>`; };
+  const rel = (id, cls, kind, extra) => { const s = S[id]; return `<article class="story ${cls}">${fig(s, kind, Object.assign({ noblk: id !== 's5' }, extra))}<div class="kick"><span class="lab">${esc(s.verticalLabel)} · ${esc(s.format)}</span></div><h3 class="h-top">${h(s.title)}</h3><div class="row" style="display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap">${storyStamp(s, 'sm')}<span class="lab meta">${s.minutes} ${esc(U.read)}</span></div></article>`; };
   const related = `<section class="band band-a rel" aria-labelledby="relH"><div class="wrap"><div class="sh"><span class="num" aria-hidden="true">+</span><h2 class="h2" id="relH">${esc(U.related)}</h2></div>
     <div class="rel-g">${rel('s5', 'r1', 'p')}${rel('s2', 'r2', 'sq')}${rel('s6', 'r3', 'w', { sizes: '(max-width: 900px) 100vw, 520px' })}</div></div></section>`;
 
@@ -85,8 +85,8 @@
     <div class="wrap g12">
       <div class="head-l">
         <div class="kick">${storyStamp(L, 'lg')}<span class="lab">${esc(L.verticalLabel)} · ${esc(L.format)}</span><span class="lab">${L.minutes} ${esc(U.read)}</span></div>
-        <h1 class="h-art" id="artH">${esc(L.title)}</h1>
-        <p class="dek">${esc(L.dek)}</p>
+        <h1 class="h-art" id="artH">${h(L.title)}</h1>
+        <p class="dek">${h(L.dek)}</p>
       </div>
       <div class="art-meta"><p class="by">${esc(parts[0])}</p><p class="lab">${esc(parts[1] || '')}</p><p class="lab">${esc(parts[2] || '')}</p><p class="lab">${esc(srcTxt(L))}</p></div>
     </div>

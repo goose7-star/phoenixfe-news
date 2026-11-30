@@ -100,10 +100,11 @@ button{font:inherit;color:inherit}
 /* numerals */
 .num{font-family:var(--display);font-weight:900;font-variation-settings:"wdth" var(--w,100),"wght" 900;line-height:.8;font-style:normal;letter-spacing:-.01em}
 .num--list{font-size:72px;display:block}
-.num--lead{display:inline-block;font-size:230px;padding:.06em .035em .02em 0;color:var(--ink);-webkit-text-stroke:3px var(--ink);
+.num--lead{display:inline-block;font-size:230px;padding:.06em .035em .02em 0;color:var(--ink);
   background-color:var(--numfill);background-size:cover;background-position:60% 50%;background-repeat:no-repeat}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .num--lead{color:transparent;-webkit-background-clip:text;background-clip:text;
+    filter:drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink));
     background-image:url("../shared/img/s1-forge-1600.jpg");
     background-image:image-set(url("../shared/img/s1-forge-1600.webp") type("image/webp"),url("../shared/img/s1-forge-1600.jpg") type("image/jpeg"))}
 }
@@ -289,7 +290,7 @@ button{font:inherit;color:inherit}
 
   .lead{grid-template-columns:repeat(12,1fr);column-gap:24px;padding-top:40px;align-items:start}
   .lead__num{grid-column:1/6;grid-row:1/span 4;align-self:start}
-  .num--lead{font-size:440px;-webkit-text-stroke:4px var(--ink)}
+  .num--lead{margin-bottom:-.15em}
   .lead__lab{display:block;font-size:28px;font-weight:750;line-height:1.1;margin-top:18px;letter-spacing:-.01em}
   .lead__kick{grid-column:6/13;grid-row:1;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px 14px;padding-top:0}
   .lead__kick .mlab{display:none}
@@ -386,8 +387,9 @@ button{font:inherit;color:inherit}
 
 .body .legend h2{font-size:14px;line-height:1.3;margin-bottom:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
 /* fluid type between 390 and 1440 */
-.num--lead{font-size:clamp(14.375rem, calc(14.375rem + 210 * (100vw - 390px) / 1050), 27.5rem)}
-.art-head .num--lead{font-size:clamp(14.375rem, calc(14.375rem + 110 * (100vw - 390px) / 1050), 21.25rem)}
+.num--lead{font-size:clamp(132px,calc(85px + 12vw),230px)}
+.art-head .num--lead{font-size:clamp(132px,calc(85px + 12vw),230px)}
+@media (min-width:900px){.art-head .num--lead{font-size:clamp(15.625rem, calc(15.625rem + 90 * (100vw - 390px) / 1050), 21.25rem)}}
 .lead__h{font-size:clamp(2rem, calc(2rem + 32 * (100vw - 390px) / 1050), 4rem)}
 .art-head .lead__h{font-size:clamp(2.125rem, calc(2.125rem + 34 * (100vw - 390px) / 1050), 4.25rem)}
 .lead__dek{font-size:clamp(1.125rem, calc(1.125rem + 4 * (100vw - 390px) / 1050), 1.375rem)}
@@ -395,7 +397,7 @@ button{font:inherit;color:inherit}
 .body h2{font-size:clamp(1.5rem, calc(1.5rem + 8 * (100vw - 390px) / 1050), 2rem)}
 .row__t{font-size:clamp(1.3125rem, calc(1.3125rem + 5 * (100vw - 390px) / 1050), 1.625rem)}
 .row--big .row__t{font-size:clamp(1.3125rem, calc(1.3125rem + 9 * (100vw - 390px) / 1050), 1.875rem)}
-.num--list{font-size:clamp(4.5rem, calc(4.5rem + 24 * (100vw - 390px) / 1050), 6rem)}
+.num--list{font-size:clamp(3rem, calc(3rem + 48 * (100vw - 390px) / 1050), 6rem)}
 .wire__t{font-size:clamp(1.0625rem, calc(1.0625rem + 1 * (100vw - 390px) / 1050), 1.125rem)}
 .wire__time{font-size:clamp(1.5rem, calc(1.5rem + 4 * (100vw - 390px) / 1050), 1.75rem)}
 .pull blockquote{font-size:clamp(1.625rem, calc(1.625rem + 10 * (100vw - 390px) / 1050), 2.25rem)}
@@ -403,6 +405,39 @@ button{font:inherit;color:inherit}
 .body p,.claim p.t{font-size:clamp(1.125rem, calc(1.125rem + 1 * (100vw - 390px) / 1050), 1.1875rem)}
 @media (min-width:900px){
   .num--lead{font-size:clamp(18.125rem, calc(18.125rem + 150 * (100vw - 390px) / 1050), 27.5rem)}
+}
+
+.pull .qm{font-family:var(--text);font-weight:800}
+@media (max-width:899px){
+  .demo{font-size:11px;line-height:1.3;padding:4px 12px}
+  .hdr__in{min-height:52px}
+  .lead{padding-top:6px}
+  .lead__kick{gap:6px;padding-top:2px}
+  .lead__facts{gap:6px;font-size:14px}
+  .lead--home .kickline,.lead--home .lead__dek{display:none}
+  .lead__h{margin-top:8px;font-size:28px}
+  .lead--home .lead__facts{font-size:14px}
+  .filt{padding-top:14px;gap:0}
+  .filt__lab,.filt__count{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .filt__btns{gap:6px}
+  .fbtn{padding:0 11px;font-size:14px}
+  .sec{padding-top:22px}
+  .sec__h{margin-bottom:8px}
+  .sec__sub{display:none}
+  .h2{font-size:22px}
+  .row{grid-template-columns:84px 1fr 56px;column-gap:12px;row-gap:2px;padding:12px 0 14px}
+  .row__num{grid-column:1;grid-row:1;display:block}
+  .row__min{display:block;margin-top:6px;font-size:12px}
+  .row__body{grid-column:2;grid-row:1}
+  .row__kick{margin-bottom:4px}
+  .row__d{display:none}
+  .row__fig{display:contents}
+  .row__fig .ph{grid-column:3;grid-row:1;width:56px!important;align-self:start}
+  .row__fig .cap{grid-column:1/-1;grid-row:2;margin:6px 0 0;max-width:none}
+  .row__info{grid-column:1/-1;grid-row:3;margin-top:2px;font-size:13px}
+  .row:not(.row--score) .row__info{display:none}
+  .row__t{font-size:19px}
+  .ph{box-shadow:0 0 0 1px var(--rule)}
 }
 
 </style>
@@ -553,7 +588,7 @@ function row(s, showChip) {
   const kind = s.status ? chip(s.status) : (s.score !== undefined ? reviewChip() : '');
   const chipHtml = (showChip || s.score !== undefined) ? kind : '';
   const fig = s.img ? `<figure class="row__fig ${figCls}"><div class="ph ${big ? 'pt' : 'sq'}">${pic(s, big ? 'portrait' : 'square')}</div><figcaption class="cap">${esc(D.ui.imgCredit)}</figcaption></figure>` : '';
-  return `<article class="row${big ? ' row--big' : ''}" data-id="${s.id}">
+  return `<article class="row${big ? ' row--big' : ''}${s.score !== undefined ? ' row--score' : ''}" data-id="${s.id}">
     <div class="row__num"><span class="num num--list" style="--w:${W(s.minutes)}" aria-hidden="true">${s.minutes}</span><span class="row__min" aria-hidden="true">${esc(L.minLabel)}</span></div>
     <div class="row__body">
       <p class="row__kick"><span class="kickline">${esc(s.format)} · ${esc(s.verticalLabel)}</span>${chipHtml}</p>
@@ -595,7 +630,7 @@ function row(s, showChip) {
   const main = `
   <main id="main">
     <div class="wrap">
-      <section class="lead" aria-labelledby="lh">
+      <section class="lead lead--home" aria-labelledby="lh">
         <a class="lead__num" href="${href('article.html')}" tabindex="-1" aria-hidden="true"><span class="num num--lead" style="--w:${W(s1.minutes)}">${s1.minutes}</span><span class="lead__lab">${esc(D.ui.read)}</span></a>
         <div class="lead__kick">
           ${chip(s1.status)}

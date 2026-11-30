@@ -38,6 +38,7 @@
   function langHref(l) { const p = new URLSearchParams(location.search); p.set('lang', l); return location.pathname.split('/').pop() + '?' + p.toString(); }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  const h = t => esc(t).replace(/([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+)/gu, '<span style="white-space:nowrap">$1</span>');
   function stamp(key, cls, label) {
     const l = label || D.status[key].label;
     return `<span class="stamp st-${key} ${cls || ''}"><i class="mk" aria-hidden="true"></i>${esc(l)}</span>`;
@@ -147,5 +148,5 @@
     [menu, sr].forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
   }
 
-  window.TUS = { lang, D, T, U, stamp, storyStamp, isUnc, pic, fig, chrome, wire, href, esc, KEYS, q };
+  window.TUS = { lang, D, T, U, stamp, storyStamp, isUnc, pic, fig, chrome, wire, href, esc, h, KEYS, q };
 })();
