@@ -184,8 +184,8 @@ a.tag:hover{box-shadow:2px 2px 0 var(--ink)}
 .lead .h-lead{margin-top:2px}
 @media (min-width:901px){
   .lead{padding-top:72px}
-  .lead-text{grid-column:1/6;padding-bottom:0;padding-top:12px;align-self:start}
-  .lead-fig{grid-column:6/-1;margin-left:12px}
+  .lead-text{grid-column:1/6;padding-bottom:164px;padding-top:12px;align-self:start}
+  .lead-fig{grid-column:6/-1;margin-left:12px;align-self:end}
 }
 
 /* ---------- home: band B top ---------- */
@@ -271,6 +271,8 @@ a.tag:hover{box-shadow:2px 2px 0 var(--ink)}
 
 /* ---------- article ---------- */
 .art-head{padding-top:40px}
+.art-head .head-l,.art-head .art-meta{grid-column:1/-1}
+.g12>.lead-text{grid-column:1/-1}
 .art-head .h-art{margin-top:2px}
 .art-meta{display:grid;gap:12px;align-content:start;margin-top:28px}
 .art-meta .by{font:700 15px/1.4 var(--f-u)}
