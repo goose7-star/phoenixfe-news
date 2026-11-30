@@ -1,0 +1,219 @@
+<title>PHOENIXFE.RO Discovery Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Report page in the recommended CINDER language: dark-first graphite, copper accent,
+   Gloock for headings only, Familjen Grotesk for everything else. Single reading column + wide figures. */
+:root{
+  --bg:#141113; --surface:#1d191b; --line:#3a3236; --fg:#efe7dc; --muted:#a79b92; --accent:#e08a3c;
+  --ok:#7cc39a; --warn:#e3b55a;
+  --display:"Gloock", Georgia, serif; --ui:"Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f6f1ea;--surface:#fffdf9;--line:#ddd2c6;--fg:#1b1517;--muted:#6c5f57;--accent:#a64f14;--ok:#2f6b4f;--warn:#8a6a12;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6f1ea;--surface:#fffdf9;--line:#ddd2c6;--fg:#1b1517;--muted:#6c5f57;--accent:#a64f14;--ok:#2f6b4f;--warn:#8a6a12;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 var(--ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1080px;margin:0 auto;padding-block:40px 80px}
+.col{max-width:720px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:400 clamp(38px,6vw,68px)/1.02 var(--display);margin:14px 0 16px;letter-spacing:-.015em;text-wrap:balance}
+h2{font:400 34px/1.1 var(--display);margin:64px 0 14px;text-wrap:balance}
+h3{font:600 19px/1.3 var(--ui);margin:28px 0 8px}
+p{margin:0 0 14px}
+.lede{font-size:20px;color:var(--muted);max-width:62ch}
+.status{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.pill{font:600 12px/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted)}
+.pill.a{border-color:var(--accent);color:var(--accent)}
+ul.k{padding-left:20px;margin:0 0 14px} ul.k li{margin-bottom:8px}
+.tag{font:600 11px/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:3px;border:1px solid currentColor;margin-right:6px;white-space:nowrap}
+.v{color:var(--ok)} .s{color:var(--warn)} .r{color:var(--accent)}
+.concept{border-top:1px solid var(--line);padding-top:28px;margin-top:40px}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px}
+.chead h3{font:400 40px/1 var(--display);margin:0}
+.shots{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;margin:18px 0}
+.shots img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px}
+.shots figure{margin:0} .shots figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.btnlink{display:inline-block;font:600 14px/1 var(--ui);text-decoration:none;border:1px solid var(--accent);color:var(--accent);padding:10px 14px;border-radius:999px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:4px;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+td.n{font-variant-numeric:tabular-nums;text-align:center} th.n{text-align:center}
+tr.tot td{font-weight:600;border-bottom:0}
+.best{color:var(--accent);font-weight:600}
+.callout{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin:18px 0}
+.callout h3{margin-top:0}
+.stop{border-color:var(--accent)}
+pre.copy{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;font:15px/1.6 var(--ui);margin:12px 0}
+button{font:600 14px/1 var(--ui);background:var(--accent);color:var(--bg);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+footer{margin-top:60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:760px){.shots{grid-template-columns:1fr 1fr}.shots figure:first-child{grid-column:1/-1}.two{grid-template-columns:1fr}body{font-size:16px}h2{font-size:28px}}
+</style>
+
+<main>
+<header class="col">
+  <span class="eyebrow">Milestone 0 · 30 November 2026</span>
+  <h1>PHOENIXFE.RO Discovery &amp; Research Report</h1>
+  <p class="lede">Research, three original design directions, a technical architecture, the agent organisation and the decisions needed before Milestone 1.</p>
+  <div class="status"><span class="pill a">Awaiting founder approval</span><span class="pill">No code written</span><span class="pill">Nothing installed or deployed</span></div>
+</header>
+
+<section class="col">
+  <h2>Executive summary</h2>
+  <p>Labels used: <span class="tag v">Verified</span> checked in this session · <span class="tag s">Source</span> published third party · <span class="tag r">Recommendation</span> proposal for you to decide.</p>
+  <ul class="k">
+    <li><span class="tag v">Verified</span>The repository was empty (one README). There is nothing to migrate.</li>
+    <li><span class="tag v">Verified</span><strong>Live inspection of the 12 competitor sites was blocked</strong> by this cloud environment's network policy. Competitor findings come from published sources and clearly labelled hypotheses, with no competitor screenshots. A cheap fix is decision D1.</li>
+    <li><span class="tag v">Verified</span>Three design directions were built as working responsive pages and rendered at desktop and phone sizes, in dark and light themes. Romanian ș ț ă î â render correctly in all of them.</li>
+    <li><span class="tag r">Recommendation</span><strong>CINDER</strong>, plus LEDGER's per-story sourcing line and ASCENT's vertical colour markers.</li>
+    <li><span class="tag s">Source</span>Search referrals to publishers have dropped since Google's AI Overviews, and Google penalises "scaled content" whether made by AI or people. The opportunity is <strong>trust and depth</strong>, not volume.</li>
+    <li><span class="tag v">Verified</span>Six development agents are configured with pinned models and restricted tools. <strong>None has run yet.</strong> All work today was done by the main session.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="col"><h2>Three design directions</h2>
+  <p>All content is fictional and marked as such. Grey blocks are placeholders where licensed photography would go. Each prototype is a live page with a working theme switch.</p></div>
+
+  <article class="concept">
+    <div class="chead"><h3>A · Cinder</h3><a class="btnlink" href="concepts/cinder.html" target="_blank" rel="noopener">Open live prototype</a></div>
+    <p class="col">Quiet authority. A dark-first editorial front page where a curated lead story sits beside <strong>The Wire</strong>, a permanent chronological news column. Gloock serif headlines, copper accent, and a separate red used only for Breaking.</p>
+    <div class="shots">
+      <figure><img src="shots/cinder-desktop-dark.png" alt="Cinder homepage at desktop width in dark theme: large serif headline under a wide image, with The Wire news column on the right" loading="lazy"><figcaption>Desktop · dark</figcaption></figure>
+      <figure><img src="shots/cinder-mobile-dark.png" alt="Cinder homepage on a phone in dark theme" loading="lazy"><figcaption>Phone · dark</figcaption></figure>
+    </div>
+    <div class="shots"><figure><img src="shots/cinder-desktop-light.png" alt="Cinder homepage at desktop width in light theme" loading="lazy"><figcaption>Desktop · light</figcaption></figure><figure><img src="shots/cinder-mobile-light.png" alt="Cinder homepage on a phone in light theme" loading="lazy"><figcaption>Phone · light</figcaption></figure></div>
+    <div class="two col" style="max-width:none"><div><h3>Strengths</h3><p>The most premium feel. It serves both readers who skim and readers who go deep. It has the strongest brand recognition.</p></div><div><h3>Weaknesses</h3><p>Dark serif editorial is a popular look, so distinctiveness must come from the wordmark, the copper system and the sourcing details. It uses three web fonts.</p></div></div>
+  </article>
+
+  <article class="concept">
+    <div class="chead"><h3>B · Ledger</h3><a class="btnlink" href="concepts/ledger.html" target="_blank" rel="noopener">Open live prototype</a></div>
+    <p class="col">Show your work. A light-first, Swiss-technical layout, shown in Romanian. Every story carries a monospace provenance line: number of sources, primary sources, and status. A <strong>Verification Desk</strong> sorts stories into Confirmed, Rumour and Leak.</p>
+    <div class="shots">
+      <figure><img src="shots/ledger-desktop-light.png" alt="Ledger homepage at desktop width: bold condensed headline, monospace source counts, Flux news column" loading="lazy"><figcaption>Desktop · light</figcaption></figure>
+      <figure><img src="shots/ledger-mobile-light.png" alt="Ledger homepage on a phone" loading="lazy"><figcaption>Phone · light</figcaption></figure>
+    </div>
+    <div class="shots"><figure><img src="shots/ledger-desktop-dark.png" alt="Ledger homepage at desktop width in dark theme" loading="lazy"><figcaption>Desktop · dark</figcaption></figure><figure><img src="shots/ledger-mobile-dark.png" alt="Ledger homepage on a phone in dark theme" loading="lazy"><figcaption>Phone · dark</figcaption></figure></div>
+    <div class="two col" style="max-width:none"><div><h3>Strengths</h3><p>The most original idea in the category, and the best answer to distrust of AI content. It is the fastest and densest of the three.</p></div><div><h3>Weaknesses</h3><p>It can feel cold for gaming culture and risks looking like a dashboard, which the brief warns against. It has less emotional pull for reviews.</p></div></div>
+  </article>
+
+  <article class="concept">
+    <div class="chead"><h3>C · Ascent</h3><a class="btnlink" href="concepts/ascent.html" target="_blank" rel="noopener">Open live prototype</a></div>
+    <p class="col">Cinematic energy. Full-bleed imagery and giant condensed headlines, with a <strong>flame scale</strong> that gives each vertical its own warm colour: Gaming red, Tech orange, AI amber, Esports gold.</p>
+    <div class="shots">
+      <figure><img src="shots/ascent-desktop-dark.png" alt="Ascent homepage at desktop width: huge uppercase condensed headline over a full-width hero and a four-colour flame bar" loading="lazy"><figcaption>Desktop · dark</figcaption></figure>
+      <figure><img src="shots/ascent-mobile-dark.png" alt="Ascent homepage on a phone" loading="lazy"><figcaption>Phone · dark</figcaption></figure>
+    </div>
+    <div class="two col" style="max-width:none"><div><h3>Strengths</h3><p>The highest visual impact. It is great for reviews, features and social sharing, and the colour coding helps navigation.</p></div><div><h3>Weaknesses</h3><p>It needs a steady budget of licensed imagery and is the hardest to keep fast. Long Romanian headlines in uppercase condensed type read poorly. It is the closest to a generic gaming site.</p></div></div>
+  </article>
+
+  <div class="col"><h3>Comparison</h3><p>Scores are judgement (1 weak, 5 strong), not measurement.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Criterion</th><th class="n">Cinder</th><th class="n">Ledger</th><th class="n">Ascent</th></tr></thead>
+    <tbody>
+      <tr><td>Brand originality</td><td class="n">4</td><td class="n">5</td><td class="n">3</td></tr>
+      <tr><td>Editorial hierarchy</td><td class="n">5</td><td class="n">4</td><td class="n">3</td></tr>
+      <tr><td>Visual impact</td><td class="n">4</td><td class="n">3</td><td class="n">5</td></tr>
+      <tr><td>Readability</td><td class="n">5</td><td class="n">4</td><td class="n">3</td></tr>
+      <tr><td>Mobile usability</td><td class="n">5</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>Accessibility</td><td class="n">4</td><td class="n">5</td><td class="n">3</td></tr>
+      <tr><td>Performance potential</td><td class="n">4</td><td class="n">5</td><td class="n">2</td></tr>
+      <tr><td>Content scalability</td><td class="n">5</td><td class="n">5</td><td class="n">3</td></tr>
+      <tr><td>Commercial compatibility</td><td class="n">4</td><td class="n">5</td><td class="n">4</td></tr>
+      <tr><td>Simplicity to build</td><td class="n">4</td><td class="n">4</td><td class="n">3</td></tr>
+      <tr class="tot"><td>Total</td><td class="n best">44</td><td class="n best">44</td><td class="n">33</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout col"><h3>Recommendation: Cinder, with two borrowed elements</h3><p>Cinder delivers what the brief asks for: premium, editorial and credible rather than neon or gamer. It handles both fast news (The Wire) and long reads. To make it unmistakably PHOENIXFE.RO, add <strong>Ledger's provenance line</strong> (sources, primary sources, Confirmed / Rumour / Leak) as the trust signature. Also use <strong>Ascent's flame colours</strong>, only as thin markers for the four verticals. Ledger alone risks feeling like a dashboard; Ascent alone depends on an image budget and is the hardest to keep fast.</p></div>
+</section>
+
+<section class="col">
+  <h2>What the market research found</h2>
+  <ul class="k">
+    <li><span class="tag s">Source</span><strong>The Verge</strong> relaunched its homepage on 21 April 2026, separating curated top stories from an uninterrupted chronological feed. That validates the Cinder front-page pattern.</li>
+    <li><span class="tag s">Source</span><strong>Games media is shrinking:</strong> Polygon was sold to Valnet in May 2025 with mass layoffs, and Eurogamer had further cuts in February 2026.</li>
+    <li><span class="tag s">Source</span><strong>Heavy ad experiences are being criticised</strong>, for example one 2026 commentary on PC Gamer's pop-ups and page weight (a single commentator).</li>
+    <li><span class="tag s">Source</span><strong>Romania:</strong> digital ad spend is forecast at about €334M in 2026 (+2%), with display and video only about 15% of budgets. 2Performant, the main affiliate network, now owns Profitshare from the eMAG group.</li>
+    <li><span class="tag r">Recommendation</span><strong>Likely early revenue:</strong> Romanian hardware buying guides with disclosed affiliate links, then a bilingual newsletter, then display ads with fixed slots and no pop-ups. No revenue figures are claimed.</li>
+  </ul>
+</section>
+
+<section class="col">
+  <h2>Proposed architecture</h2>
+  <ul class="k">
+    <li><strong>Website:</strong> Next.js 16 (App Router), TypeScript strict, Tailwind CSS 4, with Romanian and English at <code>/ro/…</code> and <code>/en/…</code>, proper <code>hreflang</code> and linked translations.</li>
+    <li><strong>Data:</strong> PostgreSQL (Drizzle ORM recommended). Search starts with Postgres full-text search, which has a Romanian stemmer.</li>
+    <li><strong>Admin:</strong> the key open decision is a fully custom build vs building on <strong>Payload CMS</strong>, which is open source, self-hosted and runs inside Next.js. Payload could save months; the newsroom dashboard stays custom either way.</li>
+    <li><strong>AI newsroom:</strong> a separate worker service. Each agent is one small pipeline step. A provider-neutral model adapter avoids lock-in, and every run logs its model, tokens and cost. Budget caps include a hard stop. <strong>Only a human approval record can publish.</strong></li>
+    <li><strong>Hosting:</strong> Vercel with an EU-region managed Postgres while building, for preview links you can review in a browser. Re-evaluate before launch.</li>
+  </ul>
+</section>
+
+<section class="col">
+  <h2>Agent organisation, honestly stated</h2>
+  <div class="tbl"><table style="min-width:0">
+    <thead><tr><th>Status</th><th>Agents</th></tr></thead>
+    <tbody>
+      <tr><td>Configured (definition file exists)</td><td>ATLAS, ATHENA, IRIS, CHRONOS, MIDAS (Sonnet) · SCRIBE (Haiku)</td></tr>
+      <tr><td>Run so far</td><td>None</td></tr>
+      <tr><td>Configurable when their milestone starts</td><td>APOLLO, HEPHAESTUS, AEGIS, ARGUS, HERMES, NEXUS, LYNX, VEGA</td></tr>
+      <tr><td>Planned production agents (inside the newsroom, not Claude Code)</td><td>PHOENIX, ORION, PROMETHEUS, ARES, VULCAN, NOVA, TITAN, VERITAS, CALLIOPE, ECHO, VECTOR, PRISM, PULSE</td></tr>
+    </tbody>
+  </table></div>
+  <p>One caveat: this session itself ran on an Opus-class model chosen by the session settings, not by routing. For routine work, start sessions on Sonnet.</p>
+</section>
+
+<section class="col">
+  <h2>Decisions I need from you</h2>
+  <div class="tbl"><table style="min-width:0">
+    <thead><tr><th>#</th><th>Decision</th><th>My recommendation</th></tr></thead>
+    <tbody>
+      <tr><td>D1</td><td>Let research reach competitor sites</td><td>Yes. Add the 12 sites to this environment's allowed hosts in claude.ai settings, or run that step in Claude Desktop</td></tr>
+      <tr><td>D2</td><td>Design direction</td><td>Cinder + Ledger sourcing + Ascent markers</td></tr>
+      <tr><td>D3</td><td>Admin: fully custom or Payload-based</td><td>Payload-based, after a 2-day test in Milestone 3</td></tr>
+      <tr><td>D4</td><td>Hosting while building</td><td>Vercel + EU Postgres</td></tr>
+      <tr><td>D5</td><td>Default language and theme</td><td>Romanian first; theme follows the device</td></tr>
+      <tr><td>D6</td><td>Slogan</td><td>Keep "Rise above the ordinary."; draft a Romanian version</td></tr>
+      <tr><td>D7</td><td>Monthly AI budget cap for the newsroom pilot</td><td>Your call</td></tr>
+      <tr><td>D8</td><td>Paid traffic tool (Similarweb or Semrush)</td><td>Optional</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="col">
+  <h2>Known limitations</h2>
+  <ul class="k">
+    <li>No live competitor inspection, screenshots or performance tests (network policy).</li>
+    <li>Several sources are vendor blogs or single commentators and are labelled as such.</li>
+    <li>No Romanian competitor traffic figures.</li>
+    <li>The prototypes use placeholder images and have not been audited with Lighthouse or axe yet.</li>
+    <li>Cost figures in the full report are unverified estimates.</li>
+  </ul>
+</section>
+
+<section class="col">
+  <h2>Summary to share with ChatGPT</h2>
+  <pre class="copy" id="sum">PHOENIXFE.RO Milestone 0 is complete within the limits of the environment. The repository was empty. Live competitor inspection was blocked by the cloud network policy, so competitor findings rely on published sources and labelled hypotheses; a live pass is recommended before Milestone 1 locks decisions. Three original directions were prototyped as responsive HTML and rendered at desktop and mobile in both themes: CINDER (dark premium editorial with a permanent chronological "Wire" beside a curated hero), LEDGER (light, transparency-first, with a "Verification Desk" sorting stories into confirmed, rumour and leak) and ASCENT (cinematic magazine with a four-colour "flame scale" for verticals). Recommendation: CINDER plus LEDGER's per-story provenance line plus ASCENT's vertical colour markers. Visible sourcing is the strategic differentiator, because AI Overviews are cutting search traffic and Google penalises scaled content. Proposed stack: Next.js 16, TypeScript, Tailwind 4, PostgreSQL (Drizzle). The AI newsroom is a separate worker with a provider-neutral model adapter, a database-enforced human approval gate and per-step cost logging. Key open question: a fully custom admin versus a Payload-CMS foundation. Likely early revenue is Romanian hardware affiliate, then newsletter, then display ads; no revenue figures are claimed. Six development agents are configured (none run yet); 21 are planned. Founder decisions D1–D8 are pending.</pre>
+  <button type="button" id="copy">Copy summary</button> <span id="copied" class="pill" hidden>Copied</span>
+</section>
+
+<section class="col">
+  <div class="callout stop"><h3>Stopped here</h3><p>Milestone 0 is finished. No implementation, installs, deployments or automation have started. The full report, with all 25 sections and sources, is in the repository at <code>docs/DISCOVERY_REPORT.md</code> on branch <code>claude/phoenixfe-project-brief-pniqh7</code>.</p></div>
+</section>
+
+<footer>PHOENIXFE.RO · Rise above the ordinary. · Prepared 30 November 2026</footer>
+</main>
+<script>
+document.getElementById('copy').addEventListener('click',function(){
+  var t=document.getElementById('sum').textContent, ok=document.getElementById('copied');
+  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('sum'));var s=getSelection();s.removeAllRanges();s.addRange(r);}
+  try{navigator.clipboard.writeText(t).then(function(){ok.hidden=false;},sel);}catch(e){sel();}
+});
+</script>

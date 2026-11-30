@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHOENIXFE.RO · TUȘ · articol (prototip de design, conținut fictiv)</title>
+<meta name="description" content="Prototip de design, direcția C. TUȘ, pagină de articol. Conținut fictiv.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bitter:ital,wght@0,400..700;1,400..600&family=Hanken+Grotesk:wght@500..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/content.js"></script>
+<script src="common.js"></script>
+</head>
+<body>
+<div id="chrome-top"></div>
+<main id="main" tabindex="-1"></main>
+<div id="chrome-foot"></div>
+<script>
+(function () {
+  const { D, T, U, lang, stamp, storyStamp, fig, chrome, wire, href, esc, h } = TUS;
+  const S = D.stories, A = D.article, L = S.s1;
+  document.title = L.title + ' · PHOENIXFE.RO · TUȘ (' + (lang === 'ro' ? 'prototip, conținut fictiv' : 'prototype, fictional content') + ')';
+  const ch = chrome('article', null);
+  document.getElementById('chrome-top').innerHTML = ch.top;
+  document.getElementById('chrome-foot').innerHTML = ch.foot;
+
+  const srcTxt = s => `${s.sources} ${U.sources}, ${s.primary} ${U.primary}`;
+  const parts = A.byline.split(' · ');
+  const nSections = A.sections.filter(s => s.h).length;
+
+  /* claim bookkeeping */
+  const counts = {}; const cites = {}; let ci = 0;
+  A.sections.forEach(sec => (sec.p || []).forEach(p => { if (typeof p === 'object') { counts[p.claim] = (counts[p.claim] || 0) + 1; ci++; (cites[p.ref] = cites[p.ref] || []).push(ci); } }));
+  const legendNote = lang === 'ro' ? 'Cifra din marcaj trimite la sursa de la finalul articolului. Afirmațiile neconfirmate sunt subliniate cu marker.' : 'The number in a marker points to its source at the end of the article. Unconfirmed claims are highlighted.';
+  const legend = `<div class="legend" role="group" aria-labelledby="legH"><p class="lab" id="legH">${esc(U.claimLegend)}</p>
+    ${['confirmed', 'reported', 'rumour', 'unverified'].filter(k => counts[k]).map(k => stamp(k, 'sm', `${D.status[k].label} ×${counts[k]}`)).join('')}
+    <p class="dek-s" style="width:100%;margin-top:6px">${esc(legendNote)}</p></div>`;
+
+  /* body */
+  let n = 0, cn = 0, body = '';
+  A.sections.forEach(sec => {
+    if (sec.quote) {
+      body += `<figure class="pq"><div class="ht-strip halftone" aria-hidden="true"></div><div class="in"><blockquote>${h(sec.quote.text)}</blockquote><figcaption><cite>${esc(sec.quote.who)}</cite></figcaption></div></figure>`;
+      return;
+    }
+    const paras = sec.p.map(p => {
+      if (typeof p === 'string') return `<p>${h(p)}</p>`;
+      cn++; const k = p.claim; const w = D.status[k].label;
+      return `<p class="cl ${['rumour', 'leak', 'unverified'].includes(k) ? 'unc' : ''}" id="c-${cn}"><span class="ct">${h(p.text)}</span><a class="stamp tag st-${k}" href="#src-${p.ref}" aria-label="${esc(w)}, ${esc(T.sourceN(p.ref))}"><i class="mk" aria-hidden="true"></i>${esc(w)} · ${p.ref}</a></p>`;
+    }).join('');
+    let head = '';
+    if (sec.h) { n++; head = `<span class="num" aria-hidden="true">${String(n).padStart(2, '0')}</span><h2 class="h2" id="sec-${n}">${esc(sec.h)}</h2>`; }
+    body += `<section class="${sec.h ? 'sec' : 'sec lead-in'}"${sec.h ? ` aria-labelledby="sec-${n}"` : ''}>${head}<div class="rd">${paras}</div></section>`;
+    if (sec.image) {
+      body += `<figure class="mid"><div class="story">${fig(L, 'w', { unc: true, sizes: '(max-width: 900px) 100vw, 1080px' })}</div><figcaption class="wrap" style="padding-inline:var(--gut)">${esc(L.img.alt)}</figcaption></figure>`;
+    }
+  });
+
+  /* end band */
+  const upd = A.updates.map(u => `<div class="upd"><time>${esc(u.time)}</time><p>${esc(u.text)}</p></div>`).join('');
+  const src = A.sources.map(s => {
+    const c = cites[s.n] || [];
+    return `<li id="src-${s.n}"><span class="n">${s.n}</span><div><div class="kind">${stamp('review', 'sm', s.kind)}</div><p>${esc(s.text)}</p></div>
+      <div class="back"><span>↩ ${esc(T.cited(c.length))}</span>${c.map((x, i) => `<a href="#c-${x}" aria-label="${esc(T.claimIn)} ${i + 1}">↩ ${i + 1}</a>`).join('')}</div></li>`;
+  }).join('');
+  const dparts = A.disclosure.split(': ');
+  let dtext = dparts.slice(1).join(': '); dtext = dtext.charAt(0).toUpperCase() + dtext.slice(1);
+  dtext = esc(dtext).replace('AI', '<b>AI</b>');
+  const end = `<section class="band band-b end" aria-label="${esc(U.sourcesH)}"><div class="ht-strip halftone" aria-hidden="true" style="margin:-72px 0 56px;color:inherit"></div><div class="wrap"><div class="in">
+    <div><h2>${esc(U.updatesH)}</h2>${upd}</div>
+    <div><h2 id="srcH">${esc(T.colophon)}</h2><ol class="src" aria-labelledby="srcH">${src}</ol></div>
+    <div><h2>${esc(U.correctionsH)}</h2><div class="corr">${stamp('confirmed', 'sm', U.correctionsH)}<p>${esc(A.corrections)}</p></div></div>
+    <div class="disc"><div class="ht-strip halftone" aria-hidden="true"></div><div class="bx"><h3>${esc(T.how)}</h3><p>${dtext}</p></div></div>
+    <p><a class="verify-link" href="${href('index.html')}#certainty">${esc(U.howWeVerify)}</a></p>
+  </div></div></section>`;
+
+  /* related */
+  const rel = (id, cls, kind, extra) => { const s = S[id]; return `<article class="story ${cls}">${fig(s, kind, Object.assign({ noblk: id !== 's5' }, extra))}<div class="kick"><span class="lab">${esc(s.verticalLabel)} · ${esc(s.format)}</span></div><h3 class="h-top">${h(s.title)}</h3><div class="row" style="display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap">${storyStamp(s, 'sm')}<span class="lab meta">${s.minutes} ${esc(U.read)}</span></div></article>`; };
+  const related = `<section class="band band-a rel" aria-labelledby="relH"><div class="wrap"><div class="sh"><span class="num" aria-hidden="true">+</span><h2 class="h2" id="relH">${esc(U.related)}</h2></div>
+    <div class="rel-g">${rel('s5', 'r1', 'p')}${rel('s2', 'r2', 'sq')}${rel('s6', 'r3', 'w', { sizes: '(max-width: 900px) 100vw, 520px' })}</div></div></section>`;
+
+  const head = `<section class="band band-a art-head" aria-labelledby="artH">
+    <div class="wrap g12">
+      <div class="head-l">
+        <div class="kick">${storyStamp(L, 'lg')}<span class="lab">${esc(L.verticalLabel)} · ${esc(L.format)}</span><span class="lab">${L.minutes} ${esc(U.read)}</span></div>
+        <h1 class="h-art" id="artH">${h(L.title)}</h1>
+        <p class="dek">${h(L.dek)}</p>
+      </div>
+      <div class="art-meta"><p class="by">${esc(parts[0])}</p><p class="lab">${esc(parts[1] || '')}</p><p class="lab">${esc(parts[2] || '')}</p><p class="lab">${esc(srcTxt(L))}</p></div>
+    </div>
+    <div class="art-hero-wrap"><div class="art-hero"><div class="story">${fig(L, 'lead', { portraitMobile: true, lead: true, sizes: '100vw' })}</div></div></div>
+  </section>`;
+
+  document.getElementById('main').innerHTML = head + `<div class="band band-a"><div class="wrap"><article><div class="body">${legend}${body}</div></article></div></div>` + end + related;
+  wire();
+
+  /* progress and section label */
+  const bar = document.getElementById('progBar'), lab = document.getElementById('secLabel');
+  const hs = [...document.querySelectorAll('.sec h2')];
+  let tick = false;
+  function upd2() {
+    tick = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0).toFixed(1) + '%';
+    let cur = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) cur = i + 1; });
+    const endTop = document.querySelector('.end').getBoundingClientRect().top;
+    lab.textContent = endTop < 140 ? '' : (cur ? T.secOf(cur, nSections) : T.intro);
+  }
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd2); } }, { passive: true });
+  addEventListener('resize', upd2); upd2();
+})();
+</script>
+</body>
+</html>

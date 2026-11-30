@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<body style="margin:0;background:#000"><canvas id="c"></canvas>
+<script type="module">
+import { renderScene } from './lib.js';
+const q = new URLSearchParams(location.search);
+const [w, h] = [+q.get('w'), +q.get('h')];
+try {
+  const mod = await import(`./scenes/${q.get('scene')}.js`);
+  const built = mod.default(q.get('v'));
+  window.__png = await renderScene(document.getElementById('c'), built, w, h);
+  window.__done = true;
+} catch (e) { window.__err = String(e.stack || e); window.__done = true; }
+</script>

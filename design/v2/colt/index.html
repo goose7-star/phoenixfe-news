@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHOENIXFE.RO · COLȚ (prototip fictiv)</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('phx-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);else document.documentElement.setAttribute('data-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" type="image/webp" href="../shared/img/s1-forge-portrait-800.webp" media="(max-width: 640px)">
+<link rel="preload" as="image" type="image/webp" href="../shared/img/s1-forge-1600.webp" media="(min-width: 641px)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hdr" id="hdr"></header>
+<main id="main"></main>
+<footer id="ftr"></footer>
+<script src="../shared/content.js"></script>
+<script src="common.js"></script>
+<script>
+(function(){
+  const C=COLT,D=C.D,T=C.T,S=D.stories,esc=C.esc;
+  C.shell(); C.header({page:'index.html'});
+  const lead=S[D.home.lead];
+  const a=(s,cls)=>'<a class="cover '+(cls||'')+'" href="'+C.storyHref(s.id)+'">'+C.ti(s.title)+'</a>';
+
+  /* hero */
+  const hero=
+   '<section class="hero" aria-labelledby="lead-h">'+
+    '<div class="hero-media card '+C.stClass(lead)+'">'+C.frame(lead,'resp','r45','28',{lead:true,chip:'top',sizes:'(min-width:1100px) 840px, 100vw'})+'</div>'+
+    '<div class="plate hero-plate card '+C.stClass(lead)+'">'+C.tab(lead)+
+      '<p class="kick">'+C.kick(lead)+' · '+C.mins(lead)+'</p>'+
+      '<h2 id="lead-h">'+a(lead)+'</h2>'+
+      '<p class="dek hm">'+C.ti(lead.dek)+'</p>'+
+      '<p class="meta hm">'+esc(C.meta(lead,true))+'</p></div>'+
+    '<aside class="rail" aria-labelledby="worth-h"><h2 class="sec" id="worth-h">'+esc(T.worth)+'</h2>'+
+      D.home.top.map((id,k)=>{const s=S[id];const x=k>1;return '<article class="rail-item card '+C.stClass(s)+(x?' m-only':'')+'"><div>'+C.frame(s,'wide','r169','28',{credit:'resp',sizes:'(min-width:1100px) 416px, 72px'})+'</div><div>'+
+        '<h3 class="st-title">'+a(s)+'</h3><div class="line">'+C.sw(s)+(s.score?'<span class="meta">'+esc(D.ui.score)+' '+s.score+'/10</span>':'')+'<span class="meta">'+C.mins(s)+'</span></div></div></article>';}).join('')+
+      '<p class="credit rail-credit">'+esc(D.ui.imgCredit)+'</p>'+
+    '</aside>'+
+   '</section>';
+
+  /* row 2 */
+  const s7=S[D.home.top[2]], s6=S[D.home.top[3]];
+  const row2=
+   '<div class="row2 d-only">'+
+    '<article class="s7 card '+C.stClass(s7)+'">'+C.frame(s7,'portrait','r45','28',{chip:'top',sizes:'(min-width:1100px) 520px, 100vw'})+
+      '<div class="score" aria-label="'+esc(D.ui.score+' '+s7.score+'/10')+'"><small>'+esc(D.ui.score)+'</small>'+s7.score+'<span>/10</span></div>'+
+      '<div class="plate">'+C.tab(s7)+'<p class="kick">'+esc(s7.format)+' · '+esc(s7.platform)+' · '+C.mins(s7)+'</p>'+
+      '<h3 class="st-title" style="font-size:var(--fs-top)">'+a(s7)+'</h3><p class="st-dek" style="color:var(--plate-muted)">'+C.ti(s7.dek)+'</p>'+
+      '<p class="meta" style="margin-top:10px">'+esc(D.ui.reviewCopy)+'</p></div></article>'+
+    '<article class="s6 card '+C.stClass(s6)+'">'+C.frame(s6,'wide','r32','20',{sizes:'(min-width:1100px) 520px, 100vw'})+
+      '<h3 class="st-title">'+a(s6)+'</h3><div class="line">'+C.sw(s6)+'<span class="meta">'+C.mins(s6)+'</span></div></article>'+
+   '</div>';
+
+  /* certainty band */
+  const cert=
+   '<section class="band" aria-labelledby="cert-h"><div class="wrap"><h2 class="sec" id="cert-h">'+esc(T.know)+'</h2><ul>'+
+    D.home.certainty.map(id=>{const s=S[id];return '<li class="crow '+C.stClass(s)+'"><div class="tabcell">'+C.tab(s)+'</div><h3>'+a(s).replace('class="cover "','')+'</h3><p class="hint">'+esc(s.statusHint)+'</p></li>';}).join('')+
+   '</ul></div></section>';
+
+  /* wire */
+  const wire=
+   '<section class="blk wrap" aria-labelledby="wire-h"><h2 class="sec" id="wire-h">'+esc(T.brief)+'</h2><ul class="wire-list wire-cols">'+
+    D.home.wire.map(id=>{const s=S[id];const unc=s.status&&s.status!=='confirmed';
+      return '<li class="'+C.stClass(s)+'"><time>'+s.time+'</time><div class="w"><a href="'+C.storyHref(id)+'">'+C.ti(s.title)+'</a>'+(unc?C.sw(s):'')+'</div></li>';}).join('')+
+   '</ul></section>';
+
+  document.getElementById('main').innerHTML='<div class="wrap">'+hero+row2+'</div>'+cert+wire;
+  C.footer(); C.imgFallback();
+})();
+</script>
+</body>
+</html>
