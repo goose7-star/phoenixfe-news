@@ -13,7 +13,7 @@ export default function (v) {
     camera.position.set(...cams.p); camera.lookAt(...cams.t); camera.fov = cams.fov;
     // ground: dark wet slab
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshPhysicalMaterial({ color: 0x0d1117, roughness: 0.22, metalness: 0.2 }));
-    floor.rotation.x = -Math.PI / 2; floor.position.y = -0.45; floor.receiveShadow = true; scene.add(floor);
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -0.45; floor.receiveShadow = true; floor.visible = false;
     // the device: deliberately generic slab with two grips; no logos, no readable controls
     const dev = new THREE.Group();
     const body = new THREE.MeshPhysicalMaterial({ color: 0x1a1d22, roughness: 0.42, metalness: 0.25, clearcoat: 0.4, clearcoatRoughness: 0.35 });
@@ -51,6 +51,7 @@ export default function (v) {
       [-1.6, -0.55, 1.6, 8, 2.8, 0.7, 0x3b4a5e], [-0.4, -0.35, 2.4, 9, 2.6, 0.55, 0x44566c], [1.0, -0.65, 1.0, 8, 2.2, 0.5, 0x2f3d50],
       [-2.0, 0.1, 0.6, 6, 2.4, 0.55, 0x3d4d62], [0.2, -0.5, 0.3, 7, 1.8, 0.5, 0x3a495e], [-1.1, -0.2, -0.8, 7, 3, 0.5, 0x30404f],
       [2.2, 0.55, -1.4, 6, 2.4, 0.38, 0x3b4b60], [0.5, 0.9, -2.2, 8, 3, 0.3, 0x3a4c66], [-1.9, 0.5, 2.8, 5, 3.2, 0.5, 0x49586c], [0.2, -0.85, 3.0, 9, 1.6, 0.7, 0x2c3947] ];
+    layers.push([-0.2 + cams.ox * 0.2, -0.15, 2.0, 5.5, 2.2, 0.8, 0x34445a], [-1.2 + cams.ox * 0.2, 0.15, 2.6, 5, 2.4, 0.75, 0x3a4a60], [0.6 + cams.ox * 0.2, -0.55, 2.2, 5, 1.6, 0.8, 0x2e3c50], [-0.8 + cams.ox * 0.2, -0.4, 1.5, 4, 1.8, 0.7, 0x384a62]);
     layers.forEach(([x, y, z, W, H, o, c], i) => scene.add(fogSprite(cloudTex(256, 40 + i, 2), c, o, W, H, [x, y, z], (R() - 0.5) * 0.3)));
     dust(scene, 160, [-3, -0.4, -2, 6, 3, 5], 0xb8cdf0, 2.2, 0.008, 7);
     const dofs = { land: { focus: 4.0, aperture: 0.009, maxblur: 0.03 }, port: { focus: 3.6, aperture: 0.009, maxblur: 0.03 }, sq: { focus: 3.9, aperture: 0.009, maxblur: 0.03 } };

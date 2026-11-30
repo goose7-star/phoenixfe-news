@@ -34,11 +34,13 @@ export function pixelTex(w, h, fn, opts) {
   }, opts);
 }
 // soft cloud sprite texture (white, alpha = density)
-export function cloudTex(size = 256, seed = 1, sx = 1) {
+export function cloudTex(size = 256, seed = 1, sx = 1, wisp = 1) {
   return pixelTex(size, size, (x, y) => {
-    const u = x / size, v = y / size; const d = Math.hypot(u - .5, (v - .5) * 1.4) * 2;
-    const n = fbm(u * 4 * sx, v * 4, 5, seed);
-    const a = Math.max(0, 1 - d) ** 1.6 * (0.35 + n * 1.1);
+    const u = x / size, v = y / size; const d = Math.hypot(u - .5, (v - .5) * 1.5) * 2;
+    const wx = fbm(u * 2 + 5, v * 2, 3, seed + 9) * 1.2;
+    const n = fbm(u * 3.2 * sx + wx, v * 3.2 + wx * .5, 6, seed);
+    const dens = wisp > 0 ? Math.min(1, Math.max(0, (n - 0.28) / 0.45)) : n * 1.4;
+    const a = Math.max(0, 1 - d) ** 1.3 * dens;
     return [255, 255, 255, Math.min(255, a * 255)];
   });
 }
