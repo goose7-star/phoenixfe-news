@@ -62,7 +62,7 @@ export default function (v) {
     const rim = new THREE.DirectionalLight(0x7da0d8, 1.6); rim.position.set(-3, 2.5, 1.5); scene.add(rim);
     const cool = new THREE.SpotLight(0x86a6d8, 14, 9, 0.5, 0.9, 2); cool.position.set(-2.2, 2.6, 2.4); cool.target.position.set(-1.7, 1.3, -1.5); scene.add(cool, cool.target);
     // halo behind monitor
-    const halo = fogSprite(glowTex(256, 2.0), 0xff9348, 0.16, 3.0, 2.2, [1.3, 0.9, -0.8], 0, true); scene.add(halo);
+    const halo = fogSprite(glowTex(256, 2.0), 0xff9348, 0.3, 3.4, 2.4, [1.3, 0.9, -0.8], 0, true); scene.add(halo);
 
     // keyboard
     const kb = new THREE.Group(); kb.position.set(0.55, 0.01, 0.62); kb.rotation.y = -0.2;
@@ -101,7 +101,7 @@ export default function (v) {
     dust(scene, 140, [-0.5, 0.1, -0.6, 3.2, 1.6, 2.6], 0xffc48a, 4, 0.01, 11);
     const glowFloor = fogSprite(cloudTex(256, 8, 2), 0xff9a58, 0.07, 3.2, 1.0, [1.1, 0.5, 0.2], 0); scene.add(glowFloor);
 
-    const dofs = { land: { focus: 3.3, aperture: 0.0012, maxblur: 0.02 }, port: { focus: 2.7, aperture: 0.0014, maxblur: 0.02 }, sq: { focus: 3.0, aperture: 0.0013, maxblur: 0.02 } };
+    const dofs = { land: { focus: 3.3, aperture: 0.011, maxblur: 0.028 }, port: { focus: 2.7, aperture: 0.013, maxblur: 0.028 }, sq: { focus: 3.0, aperture: 0.012, maxblur: 0.028 } };
     return { scene, camera, cfg: { env: 0.05, dof: dofs[v], bloom: { strength: 0.55, radius: 0.7, threshold: 0.85 }, grade: { grain: 0.03, vig: 0.4 } } };
   };
   f.exposure = 0.9; return f;
