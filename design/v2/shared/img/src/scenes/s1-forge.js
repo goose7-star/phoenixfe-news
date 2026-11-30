@@ -8,8 +8,8 @@ export default function (v) {
     const camera = new THREE.PerspectiveCamera(30, w / h, 0.1, 40);
     const cams = {
       land: { p: [-0.55, 0.62, 3.1], t: [0.55, 0.42, 0], fov: 30 },
-      port: { p: [0.15, 0.72, 2.7], t: [0.38, 0.38, 0], fov: 40 },
-      sq: { p: [-0.1, 0.62, 2.8], t: [0.5, 0.42, 0], fov: 36 } }[v];
+      port: { p: [0.55, 0.72, 2.9], t: [0.85, 0.4, 0], fov: 40 },
+      sq: { p: [0.2, 0.62, 2.9], t: [0.75, 0.42, 0], fov: 36 } }[v];
     camera.position.set(...cams.p); camera.lookAt(...cams.t); camera.fov = cams.fov;
 
     // back wall: dark painted concrete with pegboard

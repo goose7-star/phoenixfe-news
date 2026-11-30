@@ -60,7 +60,7 @@ export default function (v) {
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
     const terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, envMapIntensity: 0.6 })); terrain.receiveShadow = true; terrain.castShadow = true; scene.add(terrain);
     // pond (reflective strip at basin)
-    const water = new THREE.Mesh(new THREE.PlaneGeometry(30, 22), new THREE.MeshStandardMaterial({ color: 0x2a3140, roughness: 0.03, metalness: 0.0, envMapIntensity: 2.2 })); water.rotation.x = -Math.PI / 2; water.position.set(-10, -4.55 + 1.0 - 0.0, -24); water.position.y = ht(-10, -24) + 0.2; scene.add(water);
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(30, 22), new THREE.MeshStandardMaterial({ color: 0x2a3140, roughness: 0.03, metalness: 0.0, envMapIntensity: 1.3 })); water.rotation.x = -Math.PI / 2; water.position.set(-10, -4.55 + 1.0 - 0.0, -24); water.position.y = ht(-10, -24) + 0.2; scene.add(water);
     // sun light low behind ridge
     const sunDir = new THREE.Vector3(0.25, 0.1, -0.96).normalize();
     const sun = new THREE.DirectionalLight(0xffb27d, 3.2); sun.position.copy(sunDir.clone().multiplyScalar(120)).add(new THREE.Vector3(0, 10, 0)); sun.target.position.set(0, 0, -20);
