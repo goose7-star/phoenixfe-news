@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Concept B · Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* LEDGER — light-first, transparency as the visual signature. Layout: a strict 12-col index.
+   Every story carries a provenance line in monospace (sources, primary source, status, updated).
+   Signature module: the Verification Desk, which sorts stories by how certain they are. */
+:root{
+  --bg:#f3f2ee; --surface:#fbfaf7; --line:#d6d3cb; --fg:#15171b; --muted:#5d6068;
+  --accent:#a84a1c; --confirmed:#2f6b4f; --rumour:#8a6a12; --img1:#d9d4ca; --img2:#c9ced6;
+  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --read:"Source Serif 4", Georgia, serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121417; --surface:#191c20; --line:#2e3238; --fg:#e9e7e2; --muted:#9a9ea6;
+  --accent:#e0874f; --confirmed:#6fbf98; --rumour:#d9b45a; --img1:#2a2d33; --img2:#33302c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121417; --surface:#191c20; --line:#2e3238; --fg:#e9e7e2; --muted:#9a9ea6;
+  --accent:#e0874f; --confirmed:#6fbf98; --rumour:#d9b45a; --img1:#2a2d33; --img2:#33302c; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--display)}
+a{color:inherit;text-decoration:none}
+a:hover .h{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+.demo{background:var(--fg);color:var(--bg);font:500 12px/1 var(--mono);text-align:center;padding:8px 16px}
+.mono{font:400 12px/1.5 var(--mono);color:var(--muted);letter-spacing:.01em}
+.prov{display:flex;flex-wrap:wrap;gap:4px 14px;font:400 12px/1.5 var(--mono);color:var(--muted)}
+.prov b{font-weight:500;color:var(--fg)}
+.st{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:4px 6px;border:1px solid currentColor;border-radius:2px}
+.st.c{color:var(--confirmed)} .st.r{color:var(--rumour)} .st.l{color:var(--accent)}
+/* header */
+.top{display:flex;justify-content:space-between;gap:16px;padding-block:10px;border-bottom:1px solid var(--line)}
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;padding-block:22px 14px;border-bottom:3px solid var(--fg)}
+.logo{font:800 clamp(30px,4vw,52px)/.9 var(--display);font-stretch:118%;letter-spacing:-.02em;text-align:center}
+.logo span{color:var(--accent)}
+.mast .right{display:flex;justify-content:flex-end;gap:8px}
+.btn{font:500 12px/1 var(--mono);color:var(--fg);background:var(--surface);border:1px solid var(--line);padding:9px 12px;cursor:pointer;border-radius:2px}
+nav.primary{display:flex;gap:26px;padding-block:12px;border-bottom:1px solid var(--line);font:600 14px/1 var(--display);font-stretch:110%;text-transform:uppercase;letter-spacing:.04em;overflow-x:auto;white-space:nowrap}
+nav.primary a[aria-current]{color:var(--accent)}
+/* front index */
+.front{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line)}
+.col{padding:28px 24px;border-right:1px solid var(--line);min-width:0}
+.col:last-child{border-right:0}
+.c-lead{grid-column:span 5;padding-left:0}
+.c-mid{grid-column:span 4;display:grid;gap:26px;align-content:start}
+.c-flux{grid-column:span 3;padding-right:0}
+.kicker{font:600 12px/1 var(--display);font-stretch:110%;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.c-lead h1{font:800 clamp(34px,3.6vw,54px)/1.0 var(--display);font-stretch:85%;letter-spacing:-.01em;margin:12px 0 14px;text-wrap:balance}
+.c-lead .dek{font:400 19px/1.5 var(--read);color:var(--muted);margin:0 0 18px}
+.ph{position:relative;background:linear-gradient(160deg,var(--img1),var(--img2));aspect-ratio:3/2}
+.ph::after{content:attr(data-label);position:absolute;left:10px;bottom:8px;font:400 11px var(--mono);color:var(--muted)}
+.c-mid .h{font:700 22px/1.15 var(--display);font-stretch:90%;margin:10px 0 8px;display:block;text-wrap:balance}
+.flux-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--fg);padding-bottom:8px;margin-bottom:4px}
+.flux-h h2{font:800 15px/1 var(--display);font-stretch:115%;text-transform:uppercase;letter-spacing:.06em;margin:0}
+.flux{list-style:none;margin:0;padding:0}
+.flux a{display:grid;gap:6px;padding-block:12px;border-bottom:1px solid var(--line)}
+.flux .h{font:600 15px/1.3 var(--display)}
+/* verification desk */
+.desk{padding-block:36px;border-bottom:1px solid var(--line)}
+.desk-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.desk-h h2{font:800 34px/1 var(--display);font-stretch:115%;margin:0;letter-spacing:-.01em}
+.desk-h p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--surface)}
+.lane{padding:18px 20px;border-right:1px solid var(--line);display:grid;gap:14px;align-content:start}
+.lane:last-child{border-right:0}
+.lane .h{font:600 17px/1.3 var(--display)}
+/* index table */
+.index{padding-block:36px;border-bottom:1px solid var(--line)}
+.index h2{font:800 34px/1 var(--display);font-stretch:115%;margin:0 0 16px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--fg)}
+.rows a{display:grid;grid-template-columns:70px 120px 1fr 220px;gap:20px;align-items:baseline;padding-block:14px;border-bottom:1px solid var(--line)}
+.rows .h{font:600 18px/1.3 var(--display)}
+/* article */
+.article{padding-block:52px;border-bottom:1px solid var(--line)}
+.art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,680px) minmax(0,1fr);gap:0 40px}
+.art > *{grid-column:2}
+.art h1{font:800 clamp(34px,4vw,56px)/1.02 var(--display);font-stretch:85%;margin:12px 0 14px;text-wrap:balance}
+.art .dek{font:400 21px/1.5 var(--read);color:var(--muted);margin:0 0 18px}
+.provbox{border:1px solid var(--line);background:var(--surface);padding:14px 16px;display:grid;gap:8px;margin-bottom:28px}
+.art figure{grid-column:1/-1;margin:0 0 28px}
+.art figure .ph{aspect-ratio:21/9}
+.prose{font:400 19px/1.7 var(--read);position:relative}
+.prose p{margin:0 0 1.1em}
+.note{position:absolute;left:calc(100% + 40px);width:220px;font:400 12px/1.5 var(--mono);color:var(--muted);border-top:1px solid var(--accent);padding-top:6px}
+.note b{color:var(--fg);font-weight:500}
+footer{padding-block:36px 56px} footer .mono{max-width:70ch}
+@media (max-width:1100px){
+  .c-lead{grid-column:1/-1;padding-right:0;border-right:0;border-bottom:1px solid var(--line)}
+  .c-mid{grid-column:span 7;padding-left:0} .c-flux{grid-column:span 5}
+  .note{position:static;width:auto;margin:-6px 0 18px}
+}
+@media (max-width:720px){
+  .mast{grid-template-columns:1fr;gap:12px;justify-items:center} .mast .left{display:none}
+  .top .mono:last-child{display:none}
+  .c-mid,.c-flux{grid-column:1/-1;padding-inline:0;border-right:0}
+  .c-mid{border-bottom:1px solid var(--line)}
+  .lanes{grid-template-columns:1fr} .lane{border-right:0;border-bottom:1px solid var(--line)}
+  .rows a{grid-template-columns:56px 1fr;gap:6px 12px} .rows .v{display:none} .rows .prov{grid-column:2}
+  .desk-h h2,.index h2{font-size:28px}
+  .art{display:block}
+  .prose{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="demo">CONCEPT DE DESIGN · conținut demonstrativ fictiv · nu sunt știri reale</div>
+<header class="wrap">
+  <div class="top"><span class="mono">Luni, 30 noiembrie 2026 · Ediția RO</span><span class="mono">Fiecare articol: surse listate · corecturi publice</span></div>
+  <div class="mast">
+    <div class="left mono">Gaming · Tehnologie · AI · Esports</div>
+    <a class="logo" href="#">PHOENIXFE<span>.</span>RO</a>
+    <div class="right"><button class="btn" type="button">Caută</button><button class="btn" type="button">RO · EN</button><button class="btn" type="button" id="theme">Temă</button></div>
+  </div>
+  <nav class="primary" aria-label="Principal"><a href="#" aria-current="page">Ultimele</a><a href="#">Gaming</a><a href="#">Hardware</a><a href="#">Inteligență artificială</a><a href="#">Esports</a><a href="#">Recenzii</a><a href="#">Analize</a><a href="#">Ghiduri</a></nav>
+</header>
+<main>
+<section class="wrap" aria-label="Prima pagină"><div class="front">
+  <a class="col c-lead" href="#article">
+    <span class="kicker">Analiză · Industria jocurilor</span>
+    <h1>De ce studioul fictiv Halvard și-a reconstruit motorul grafic de două ori</h1>
+    <p class="dek">Datoria tehnică din spatele unei continuări amânate și ce spune ea despre bugetele studiourilor de mărime medie.</p>
+    <div class="prov"><span><b>5</b> surse</span><span><b>3</b> primare</span><span>Actualizat 11:40</span><span class="st c">Confirmat</span></div>
+  </a>
+  <div class="col c-mid">
+    <a href="#"><div class="ph" data-label="Fotografie licențiată · 3:2"></div><span class="h">Demo: placa video fictivă Kestrel K70 ajunge în ianuarie. Ce știm sigur</span><div class="prov"><span><b>2</b> surse</span><span>Anunț oficial</span></div></a>
+    <a href="#"><span class="kicker">Ghid</span><span class="h">Cum alegi un laptop de gaming sub 6.000 de lei (exemplu)</span><div class="prov"><span>Actualizat lunar</span><span>Link-uri afiliate marcate</span></div></a>
+  </div>
+  <aside class="col c-flux" aria-label="Fluxul de știri">
+    <div class="flux-h"><h2>Flux</h2><span class="mono">live · 14:52</span></div>
+    <ol class="flux">
+      <li><a href="#"><span class="mono">14:52 · Hardware</span><span class="h">Kestrel confirmă data de lansare (demo)</span></a></li>
+      <li><a href="#"><span class="mono">14:20 · Gaming</span><span class="h">Un studio fictiv din Cluj anunță un joc de strategie</span></a></li>
+      <li><a href="#"><span class="mono">13:47 · AI</span><span class="h">Model open-weights fictiv, pe primul loc într-un test</span></a></li>
+      <li><a href="#"><span class="mono">12:05 · Esports</span><span class="h">Finala unei ligi demo se mută la București</span></a></li>
+    </ol>
+  </aside>
+</div></section>
+
+<section class="wrap desk" aria-labelledby="desk">
+  <div class="desk-h"><div><h2 id="desk">Biroul de verificare</h2><p>Aceleași subiecte, sortate după cât de sigure sunt. Știrile se mută dintr-o coloană în alta când apar dovezi noi.</p></div><span class="mono">Metodologie →</span></div>
+  <div class="lanes">
+    <div class="lane"><span class="st c">Confirmat</span><a href="#"><span class="h">Data de lansare Kestrel K70, anunțată oficial (demo)</span></a><span class="prov"><span>Sursă primară: comunicat</span></span></div>
+    <div class="lane"><span class="st r">Zvon</span><a href="#"><span class="h">Raportat: o consolă portabilă fictivă, în teste (demo)</span></a><span class="prov"><span>1 sursă anonimă · necoroborat</span></span></div>
+    <div class="lane"><span class="st l">Scurgere</span><a href="#"><span class="h">Specificații scurse pentru un procesor fictiv (demo)</span></a><span class="prov"><span>Neverificat · nu este confirmat de producător</span></span></div>
+  </div>
+</section>
+
+<section class="wrap index" aria-labelledby="idx">
+  <h2 id="idx">Index</h2>
+  <ol class="rows">
+    <li><a href="#"><span class="mono">13:47</span><span class="mono v">AI</span><span class="h">Ce înseamnă agenții AI pentru dezvoltatorii români (demo)</span><span class="prov"><span><b>6</b> surse</span><span class="st c">Confirmat</span></span></a></li>
+    <li><a href="#"><span class="mono">11:30</span><span class="mono v">Gaming</span><span class="h">Patch-ul 2.4 pentru shooterul fictiv Driftline, pe scurt</span><span class="prov"><span>Note oficiale</span></span></a></li>
+    <li><a href="#"><span class="mono">10:02</span><span class="mono v">Esports</span><span class="h">Rezultate demo: semifinalele unei ligi fictive</span><span class="prov"><span>Rezultate oficiale</span></span></a></li>
+  </ol>
+</section>
+
+<article class="wrap article" id="article" aria-label="Previzualizare pagină de articol">
+  <div class="art">
+    <span class="kicker">Pagina de articol · Analiză</span>
+    <h1>De ce studioul fictiv Halvard și-a reconstruit motorul grafic de două ori</h1>
+    <p class="dek">Datoria tehnică din spatele unei continuări amânate și ce spune ea despre bugetele studiourilor de mărime medie.</p>
+    <div class="provbox">
+      <div class="prov"><span>Autor: <b>Autor Demo</b></span><span>Publicat 30.11.2026 09:00</span><span>Actualizat 11:40</span></div>
+      <div class="prov"><span><b>5</b> surse · <b>3</b> primare</span><span>Verificat de redactor</span><span>Asistență AI: cercetare</span><span>English version →</span></div>
+    </div>
+    <figure><div class="ph" data-label="Fotografie licențiată · 21:9 · credit în legendă"></div></figure>
+    <div class="prose">
+      <p>Acest paragraf arată lățimea de lectură: aproximativ 68 de caractere pe rând, în Source Serif 4 la 19px. Diacriticele corecte (ș, ț, ă, î, â) sunt testate aici. Toate numele sunt fictive.</p>
+      <p class="note"><b>[1] Sursă primară</b><br>Blogul dezvoltatorului, 28.11.2026 (demo). Arhivat.</p>
+      <p>Pe ecrane late, sursele stau în marginea dreaptă, lângă afirmația pe care o susțin. Pe telefon, ele apar imediat sub paragraf.</p>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="wrap"><p class="mono">PHOENIXFE.RO · Rise above the ordinary. · Standarde editoriale · Politica AI · Corecturi · Publicitate și afiliere · Contact</p></footer>
+<script>
+document.getElementById('theme').addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark'});
+</script>
+</body>
+</html>
