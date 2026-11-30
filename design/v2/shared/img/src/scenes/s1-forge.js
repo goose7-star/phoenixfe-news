@@ -101,7 +101,7 @@ export default function (v) {
     dust(scene, 140, [-0.5, 0.1, -0.6, 3.2, 1.6, 2.6], 0xffc48a, 4, 0.01, 11);
     const glowFloor = fogSprite(cloudTex(256, 8, 2), 0xff9a58, 0.07, 3.2, 1.0, [1.1, 0.5, 0.2], 0); scene.add(glowFloor);
 
-    const dofs = { land: { focus: 3.3, aperture: 0.011, maxblur: 0.028 }, port: { focus: 2.7, aperture: 0.013, maxblur: 0.028 }, sq: { focus: 3.0, aperture: 0.012, maxblur: 0.028 } };
+    const dofs = { land: { focus: 3.6, aperture: 0.0065, maxblur: 0.026 }, port: { focus: 2.8, aperture: 0.008, maxblur: 0.028 }, sq: { focus: 3.2, aperture: 0.0075, maxblur: 0.028 } };
     return { scene, camera, cfg: { env: 0.05, dof: dofs[v], bloom: { strength: 0.55, radius: 0.7, threshold: 0.85 }, grade: { grain: 0.03, vig: 0.4 } } };
   };
   f.exposure = 0.9; return f;
